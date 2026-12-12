@@ -10,7 +10,7 @@ const TRANSLATIONS = {
         clearSelection: "Temizle",
         emptyState: "Lütfen karşılaştırmak için en az bir model seçin.",
         winCountTitle: "Birincilik Sayısı (Win Count)",
-        winCountSubtitle: "Seçilen modeller arasında en yüksek puanı alma sayısı (Fable 5.1 dahil edilmemiştir)",
+        winCountSubtitle: "Seçilen modeller arasında en yüksek puanı alma sayısı (Fable dahil edilmemiştir)",
         footerCopy: "&copy; 2026 - AI Model Karşılaştırma Platformu",
         footerAttribution: "Bu çalışma Prof. Dr. Oğuz Ergin'in \"ai-model-timeline\" projesinden esinlenerek ve atıf yapılarak geliştirilmiştir.",
         benchmark: "Benchmark",
@@ -28,7 +28,7 @@ const TRANSLATIONS = {
         clearSelection: "Clear",
         emptyState: "Please select at least one model to compare.",
         winCountTitle: "Win Count",
-        winCountSubtitle: "Number of times taking the highest score among selected models (Fable 5.1 excluded)",
+        winCountSubtitle: "Number of times taking the highest score among selected models (Fable excluded)",
         footerCopy: "&copy; 2026 - AI Model Comparison Platform",
         footerAttribution: "This project is inspired by and attributes Prof. Dr. Oğuz Ergin's \"ai-model-timeline\" project.",
         benchmark: "Benchmark",
@@ -120,3 +120,21 @@ function t(key) {
     if (lang === 'tr') return TRANSLATIONS.tr[key] || key;
     return TRANSLATIONS.en[key] || key;
 }
+
+Object.assign(TRANSLATIONS.tr, {
+    brand:'AI Model Karşılaştırma', matrix:'Karşılaştırma', value:'F/P Bulucu', wins:'Birincilikler',
+    done:'Bitti', allTests:'Test filtresi', search:'Model veya firma ara', pick:'Modeller',
+    noResult:'Seçili modellerin bu testte sonucu yok. Başka bir test veya model seçin.',
+    legend:'<b>Yeşil</b> satırdaki en iyi sonucu gösterir. Fable ayrı değerlendirilir. Çizgi, ölçüm olmadığını belirtir.'
+});
+Object.assign(TRANSLATIONS.en, {
+    brand:'AI Model Comparison', matrix:'Comparison', value:'Value', wins:'Win count',
+    done:'Done', allTests:'Filter by test', search:'Find model or company', pick:'Models',
+    noResult:'No selected model has a result for this test. Choose another test or model.',
+    legend:'<b>Green</b> marks the best result in each row. Fable is scored separately. A dash means no measurement.'
+});
+
+TRANSLATIONS.tr.sourceNote = 'AA · 12/26 ölçüm ayını gösterir. Terminal-Bench 4.1 ve Aralık AA-Briefcase sonuçlarında varsa max, ardından xhigh veya high ayarı kullanıldı.';
+TRANSLATIONS.en.sourceNote = 'AA · 12/26 is the measurement month. Terminal-Bench 4.1 and December AA-Briefcase use max where available, then xhigh or high.';
+TRANSLATIONS.tr.archive = 'Eski sürümleri göster';
+TRANSLATIONS.en.archive = 'Show older versions';

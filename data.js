@@ -1,4 +1,4 @@
-// Kaynak: prof-oguzergin/ai-model-timeline, tablo tarihi 28 Ekim 2026. hidden: true olan eski modeller sayfada gösterilmez.
+// Kaynaklar: prof-oguzergin/ai-model-timeline ve Artificial Analysis (12 Aralık 2026). hidden: true eski ölçümleri korur.
 const LLM_DATA = {
     "models": [
         {
@@ -9,11 +9,19 @@ const LLM_DATA = {
             "color": "#f97316"
         },
         {
+            "id": "fable52",
+            "name": "Fable 5.2",
+            "company": "Anthropic",
+            "date": "AA · 12/26",
+            "color": "#a855f7"
+        },
+        {
             "id": "fable51",
             "name": "Fable 5.1",
             "company": "Anthropic",
             "date": "Eyl 26",
-            "color": "#a855f7"
+            "color": "#a855f7",
+            "hidden": true
         },
         {
             "id": "fable5",
@@ -102,6 +110,13 @@ const LLM_DATA = {
             "color": "#fdba74"
         },
         {
+            "id": "gpt63astra",
+            "name": "GPT 6.3 Astra",
+            "company": "OpenAI",
+            "date": "AA · 12/26",
+            "color": "#059669"
+        },
+        {
             "id": "gpt62astra",
             "name": "GPT 6.2 Astra",
             "company": "OpenAI",
@@ -120,14 +135,16 @@ const LLM_DATA = {
             "name": "GPT 6.1 Sol",
             "company": "OpenAI",
             "date": "Eyl 26",
-            "color": "#10b981"
+            "color": "#10b981",
+            "hidden": true
         },
         {
             "id": "gpt6astra",
             "name": "GPT 6 Astra",
             "company": "OpenAI",
             "date": "Eyl 26",
-            "color": "#34d399"
+            "color": "#34d399",
+            "hidden": true
         },
         {
             "id": "gpt56sol",
@@ -252,11 +269,19 @@ const LLM_DATA = {
             "hidden": true
         },
         {
+            "id": "glm54",
+            "name": "GLM 5.4",
+            "company": "Z.AI",
+            "date": "AA · 12/26",
+            "color": "#a1a1aa"
+        },
+        {
             "id": "glm53",
             "name": "GLM 5.3",
             "company": "Z.AI",
             "date": "Ağu 26",
-            "color": "#a1a1aa"
+            "color": "#a1a1aa",
+            "hidden": true
         },
         {
             "id": "glm52",
@@ -275,11 +300,19 @@ const LLM_DATA = {
             "hidden": true
         },
         {
+            "id": "qwen4max",
+            "name": "Qwen 4 Max",
+            "company": "Alibaba",
+            "date": "AA · 12/26",
+            "color": "#f43f5e"
+        },
+        {
             "id": "qwen38max",
             "name": "Qwen 3.8 Max",
             "company": "Alibaba",
             "date": "Ağu 26",
-            "color": "#f43f5e"
+            "color": "#f43f5e",
+            "hidden": true
         },
         {
             "id": "qwen37max",
@@ -336,11 +369,19 @@ const LLM_DATA = {
             "hidden": true
         },
         {
+            "id": "minimaxm4",
+            "name": "MiniMax M4",
+            "company": "MiniMax",
+            "date": "AA · 12/26",
+            "color": "#14b8a6"
+        },
+        {
             "id": "minimaxm3",
             "name": "MiniMax M3",
             "company": "MiniMax",
             "date": "Haz 26",
-            "color": "#14b8a6"
+            "color": "#14b8a6",
+            "hidden": true
         },
         {
             "id": "grok47",
@@ -432,6 +473,7 @@ const LLM_DATA = {
             "name": "Anthropic",
             "ids": [
                 "opus55",
+                "fable52",
                 "fable51",
                 "fable5",
                 "mythospreview",
@@ -450,6 +492,7 @@ const LLM_DATA = {
         {
             "name": "OpenAI",
             "ids": [
+                "gpt63astra",
                 "gpt62astra",
                 "gpt62sol",
                 "gpt61sol",
@@ -511,6 +554,7 @@ const LLM_DATA = {
         {
             "name": "Alibaba",
             "ids": [
+                "qwen4max",
                 "qwen38max",
                 "qwen37max",
                 "qwen36plus"
@@ -531,6 +575,7 @@ const LLM_DATA = {
         {
             "name": "Z.AI",
             "ids": [
+                "glm54",
                 "glm53",
                 "glm52",
                 "glm51"
@@ -540,6 +585,7 @@ const LLM_DATA = {
         {
             "name": "MiniMax",
             "ids": [
+                "minimaxm4",
                 "minimaxm3"
             ],
             "color": "#14b8a6"
@@ -715,6 +761,32 @@ const LLM_DATA = {
                         "deepseekv4pro0813": "87.9%",
                         "minimaxm3": "66.0%",
                         "musespark11": "80.0%"
+                    }
+                },
+                {
+                    "id": "terminal_bench_4_1",
+                    "name": "Terminal-Bench 4.1",
+                    "tooltip": "Artificial Analysis · 12/12/2026 · max / xhigh / high",
+                    "values": {
+                        "fable52": "61.6%",
+                        "opus55": "59.1%",
+                        "sonnet55": "65.2%",
+                        "haiku55": "33.3%",
+                        "gpt63astra": "66.2%",
+                        "gpt62sol": "60.1%",
+                        "gemini4neon": "65.2%",
+                        "gemini4carbon": "66.2%",
+                        "gemini4hydrogen": "55.1%",
+                        "gemini4argon": "58.1%",
+                        "kimik31pro": "68.2%",
+                        "glm54": "46.5%",
+                        "qwen4max": "47.5%",
+                        "deepseekv41flash": "32.3%",
+                        "deepseekv4pro0813": "14.1%",
+                        "minimaxm4": "56.1%",
+                        "grok47": "24.2%",
+                        "musewonderfull": "55.6%",
+                        "musewonder": "53.5%"
                     }
                 },
                 {
@@ -1850,8 +1922,34 @@ const LLM_DATA = {
                     }
                 },
                 {
+                    "id": "aa_briefcase_202612",
+                    "name": "AA-Briefcase (Elo) · 12/26",
+                    "tooltip": "Artificial Analysis · 12/12/2026 · max / xhigh / high",
+                    "values": {
+                        "fable52": "1776",
+                        "opus55": "1791",
+                        "sonnet55": "1805",
+                        "haiku55": "1568",
+                        "gpt63astra": "1753",
+                        "gpt62sol": "1608",
+                        "gemini4neon": "1692",
+                        "gemini4carbon": "1611",
+                        "gemini4hydrogen": "1563",
+                        "gemini4argon": "1481",
+                        "kimik31pro": "1664",
+                        "glm54": "1653",
+                        "qwen4max": "1679",
+                        "deepseekv41flash": "1570",
+                        "deepseekv4pro0813": "1251",
+                        "minimaxm4": "1627",
+                        "grok47": "1630",
+                        "musewonderfull": "1729",
+                        "musewonder": "1659"
+                    }
+                },
+                {
                     "id": "aa_briefcase_elo",
-                    "name": "AA-Briefcase (Elo)",
+                    "name": "AA-Briefcase (Elo) · 11/26",
                     "tooltip": "Artificial Analysis; haftalar suren bilgi isi projelerinde uzun ufuklu basarim. Cozumleme niteligi Elo, sunum Elo ve olcut gecme oranini birlestiren bilesik puan.",
                     "values": {
                         "fable51": "1666",

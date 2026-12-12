@@ -10,14 +10,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeToggleBtn = document.getElementById('theme-toggle');
     const langToggleBtn = document.getElementById('lang-toggle');
 
-    // Eski modeller (hidden: true) veride durur ama sayfada gösterilmez.
+    const models = LLM_DATA.models;
+    const archived = new Set(['fable51','gpt6astra','gpt61sol','glm53','qwen38max','minimaxm3']);
     LLM_DATA.models = LLM_DATA.models.filter(m => !m.hidden);
 
     let selectedModelIds = LLM_DATA.models.map(m => m.id);
 
-    // Fable 5.1, diğer modellerden ayrı değerlendirilir:
+    // Fable 5.2, diğer modellerden ayrı değerlendirilir:
     // en iyi değer işaretlemesine ve birincilik sayısına dahil edilmezler.
-    const apexModelIds = ['fable51'];
+    const apexModelIds = ['fable52','fable51'];
     
     // Tema ve Dil Ayarları
     let currentLang = localStorage.getItem('lang') || 'tr';
@@ -63,9 +64,76 @@ document.addEventListener('DOMContentLoaded', () => {
         renderTable(); // Re-render table for language change
     });
 
+    const el = id => document.getElementById(id);
+    const viewport = el('table-container'), test = el('test');
+    const availableTests = () => LLM_DATA.categories.flatMap(c => c.benchmarks)
+        .filter(b => LLM_DATA.models.some(m => b.values[m.id] != null));
+    let tests = availableTests();
+    el('archive').onchange = event => {
+        const show = event.target.checked;
+        LLM_DATA.models = models.filter(m => !m.hidden || (show && archived.has(m.id)));
+        selectedModelIds = LLM_DATA.models.filter(m => selectedModelIds.includes(m.id) || archived.has(m.id)).map(m => m.id);
+        tests = availableTests();
+        initFilters();
+        renderTable();
+    };
+    const mobile = matchMedia('(max-width:700px)');
+    const labelWidth = () => mobile.matches ? 122 : 184;
+    function updateRange() {
+        const left = viewport.scrollLeft, count = tableHead.querySelectorAll('.model-header').length;
+        const width = (comparisonTable.offsetWidth - labelWidth()) / count;
+        const start = Math.floor(left / width) + 1;
+        const end = Math.min(count, Math.ceil((left + viewport.clientWidth - labelWidth()) / width - .01));
+        el('range').textContent = count && !comparisonTable.classList.contains('hidden') ? start + '–' + end + ' / ' + count : '';
+        el('prev').disabled = left <= 1;
+        el('next').disabled = left + viewport.clientWidth >= viewport.scrollWidth - 1;
+    }
+    viewport.addEventListener('scroll', updateRange);
+    window.addEventListener('resize', updateRange);
+    mobile.addEventListener('change', () => renderTable());
+    for (const [id,dir] of [['prev',-1],['next',1]]) el(id).onclick = () =>
+        viewport.scrollBy({left:dir*(viewport.clientWidth-labelWidth()-60)});
+    function togglePanel(){
+        el('panel').hidden = !el('panel').hidden;
+        el('picker').setAttribute('aria-expanded', !el('panel').hidden);
+        if (!el('panel').hidden) el('search').focus();
+        else el('picker').focus();
+    }
+    el('picker').onclick = el('done').onclick = togglePanel;
+    el('wins').onclick = () => chartSection.scrollIntoView({block:'start'});
+    test.onchange = () => { viewport.scrollTo(0,0); renderTable(); };
+    function searchModels(){
+        const q = el('search').value.toLowerCase().trim();
+        for (const group of modelFiltersContainer.children){
+            for (const label of group.querySelectorAll('label'))
+                label.hidden = !(group.firstChild.textContent+' '+label.textContent).toLowerCase().includes(q);
+            group.hidden = !group.querySelector('label:not([hidden])');
+        }
+    }
+    el('search').oninput = searchModels;
     function initFilters() {
+        const previous = test.value;
+        test.replaceChildren(new Option(t('allTests'),''), ...tests.map(b => new Option(b.name,b.id)));
+        test.value = tests.some(b => b.id === previous) ? previous : '';
+        el('search').placeholder = t('search');
+        el('search').setAttribute('aria-label', t('search'));
         modelFiltersContainer.innerHTML = '';
+        const groups = new Map();
         LLM_DATA.models.forEach(model => {
+            if (!groups.has(model.company)) {
+                const section = document.createElement('div'), button = document.createElement('button');
+                section.className = 'group';
+                button.textContent = model.company;
+                button.onclick = () => {
+                    const ids = LLM_DATA.models.filter(m => m.company === model.company).map(m=>m.id);
+                    selectedModelIds = ids.every(id=>selectedModelIds.includes(id))
+                        ? selectedModelIds.filter(id=>!ids.includes(id)) : [...new Set([...selectedModelIds,...ids])];
+                    updateUI();
+                };
+                section.append(button);
+                groups.set(model.company,section);
+                modelFiltersContainer.append(section);
+            }
             const chip = document.createElement('label');
             chip.className = `filter-chip ${selectedModelIds.includes(model.id) ? 'active' : ''}`;
             chip.innerHTML = `<input type="checkbox" value="${model.id}" ${selectedModelIds.includes(model.id) ? 'checked' : ''}><span>${model.name}</span>`;
@@ -80,12 +148,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 renderTable();
             });
-            modelFiltersContainer.appendChild(chip);
+            groups.get(model.company).append(chip);
         });
+        searchModels();
     }
 
     function renderTable() {
-        if (selectedModelIds.length === 0) {
+        const chosen = tests.find(b => b.id === test.value);
+        const activeModels = LLM_DATA.models.filter(m => selectedModelIds.includes(m.id) && (!chosen || chosen.values[m.id] != null));
+        const en = currentLang === 'en';
+        el('picker').textContent = t('pick') + ' (' + selectedModelIds.length + ')';
+        el('stats').textContent = activeModels.length + (en?' models · ':' model · ') +
+            tests.filter(b=>activeModels.some(m=>b.values[m.id]!=null)).length + (en?' tests':' test');
+        el('wins').disabled = !activeModels.length;
+        el('legend').hidden = !activeModels.length;
+        requestAnimationFrame(updateRange);
+        if (!activeModels.length) {
+            emptyState.firstElementChild.textContent = selectedModelIds.length ? t('noResult') : t('emptyState');
             comparisonTable.classList.add('hidden');
             chartSection.classList.add('hidden');
             emptyState.classList.remove('hidden');
@@ -96,17 +175,17 @@ document.addEventListener('DOMContentLoaded', () => {
         chartSection.classList.remove('hidden');
         emptyState.classList.add('hidden');
 
-        const activeModels = LLM_DATA.models.filter(m => selectedModelIds.includes(m.id));
+
 
         // Sabit sütun genişliği: table-layout fixed modunda min-width hücrelerde
         // dikkate alınmadığı için tablonun toplam genişliği üzerinden zorlanır.
-        comparisonTable.style.minWidth = (180 + activeModels.length * 110) + 'px';
+        comparisonTable.style.minWidth = (labelWidth() + activeModels.length * (mobile.matches ? 94 : 110)) + 'px';
 
-        let companyHTML = `<tr><th rowspan="2" style="width: 180px;">${t('benchmark')}</th>`;
+        let companyHTML = `<tr><th rowspan="2" style="width: ${labelWidth()}px;">${t('benchmark')}</th>`;
         LLM_DATA.companies.forEach(company => {
             const companyActiveModels = activeModels.filter(m => company.ids.includes(m.id));
             if (companyActiveModels.length > 0) {
-                companyHTML += `<th colspan="${companyActiveModels.length}" class="company-header" style="color: ${company.color}">${company.name.toUpperCase()}</th>`;
+                companyHTML += `<th colspan="${companyActiveModels.length}" class="company-header" style="color: color-mix(in srgb, ${company.color} 68%, var(--ink))">${company.name.toUpperCase()}</th>`;
             }
         });
         companyHTML += `</tr>`;
@@ -116,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const companyActiveModels = activeModels.filter(m => company.ids.includes(m.id));
             companyActiveModels.forEach(model => {
                 const displayDate = t(model.date);
-                modelHTML += `<th style="width: calc((100% - 180px) / ${activeModels.length});"><div class="model-header"><span class="name" style="color: ${model.color}">${model.name}</span><span class="date">${displayDate}</span></div></th>`;
+                modelHTML += `<th style="width: calc((100% - ${labelWidth()}px) / ${activeModels.length});"><div class="model-header"><span class="name">${model.name}</span><span class="date">${displayDate}</span></div></th>`;
             });
         });
         modelHTML += `</tr>`;
@@ -129,13 +208,15 @@ document.addEventListener('DOMContentLoaded', () => {
         activeModels.filter(m => !apexModelIds.includes(m.id)).forEach(m => winCounts[m.id] = 0);
 
         LLM_DATA.categories.forEach(category => {
-            const visibleBenchmarks = category.benchmarks.filter(bench => activeModels.some(model => bench.values[model.id] !== undefined && bench.values[model.id] !== null));
+            // Önce daha fazla modelde ölçülmüş testleri göster.
+            const coverage = bench => activeModels.filter(m => bench.values[m.id] != null).length;
+            const visibleBenchmarks = category.benchmarks.filter(coverage).sort((a,b)=>coverage(b)-coverage(a));
 
             if (visibleBenchmarks.length > 0) {
-                bodyHTML += `<tr class="category-row"><td colspan="${activeModels.length + 1}">${t(category.name)}</td></tr>`;
+                bodyHTML += `<tr class="category-row"><td colspan="${activeModels.length + 1}"><span>${t(category.name)}</span></td></tr>`;
                 visibleBenchmarks.forEach(bench => {
                     const tooltipText = bench.tooltip ? t(bench.tooltip) : '';
-                    bodyHTML += `<tr><td data-tooltip="${tooltipText}">${bench.name}</td>`;
+                    bodyHTML += `<tr${bench === chosen ? ' class="focus"' : ''}><td title="${tooltipText.replaceAll('"','&quot;')}">${bench.name}</td>`;
                     
                     const maxVal = findMaxValue(bench, activeModels);
                     const maxExcludingApex = findMaxValue(bench, activeModels.filter(m => !apexModelIds.includes(m.id)));
@@ -151,7 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             
                             if (val && numVal !== -1) {
                                 if (apexModelIds.includes(model.id) && numVal === maxVal && maxVal > -1) {
-                                    content = `<span class="best-mythos-pill" style="border-color: ${model.color}; color: ${model.color}">${displayVal}</span>`;
+                                    content = `<span class="best-mythos-pill">${displayVal}</span>`;
                                 } else if (!apexModelIds.includes(model.id) && numVal === maxExcludingApex && maxExcludingApex > -1) {
                                     content = `<span class="best-value-pill">${displayVal}</span>`;
                                     winCounts[model.id]++;
@@ -166,6 +247,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
         tableBody.innerHTML = bodyHTML;
+        const focusRow = tableBody.querySelector('.focus');
+        if (focusRow) viewport.scrollTop = focusRow.getBoundingClientRect().top - tableHead.getBoundingClientRect().bottom + viewport.scrollTop;
+        else viewport.scrollTop = 0;
         
         renderChart(winCounts, activeModels.filter(m => !apexModelIds.includes(m.id)));
     }

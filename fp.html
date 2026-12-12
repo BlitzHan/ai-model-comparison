@@ -155,32 +155,41 @@ footer a { color: var(--ink2); }
     section { margin-top: 40px; }
 }
 </style>
+<link rel="stylesheet" href="shared.css"><link rel="stylesheet" href="fp.css">
 </head>
 <body>
-<div class="top"><div class="top-in">
-    <div class="brand">AI Model Karşılaştırma</div>
-    <nav class="nav"><a href="index.html">Benchmarklar</a><a href="fp.html" class="on">Fiyat / performans</a></nav>
-    <button id="theme" class="quiet">Açık tema</button>
-</div></div>
-
-<div class="page">
-    <div class="hero">
-        <h1>1 dolara en çok zeka veren modeller</h1>
-        <p class="lede">Her model bir çizgi, çizgideki her nokta bir düşünme kademesi. Yukarısı daha zeki, sağı daha pahalı: puanı alırken kaç dolar yaktığı tek bakışta görünür. Aşağıdaki tablo puan / $ oranına göre sıralar.</p>
-        <p class="meta" id="meta"></p>
-    </div>
-
-    <div class="card ctl">
-        <div class="row">
-            <div class="lab">En az zeka puanı<small>Altındakiler sıralamaya girmez</small></div>
-            <div>
-                <div class="slide"><output id="minOut">45+</output><input type="range" id="min" min="0" max="65" step="1" value="45" aria-label="En az zeka puanı"></div>
-                <div class="opts presets" id="presets"></div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="lab">Modeller<small id="cnt"></small></div>
-            <div>
+<header class="mast"><div>
+<strong>AI Model Karşılaştırma</strong>
+<nav><a href="index.html">Karşılaştırma</a><a href="fp.html" aria-current="page">F/P Bulucu</a></nav>
+<button id="theme"></button>
+</div></header>
+<main class="page">
+<div class="heading"><h1>1 dolara en çok zekâ veren modeller</h1><p class="meta" id="meta"></p></div>
+<div class="views">
+<button data-view="grafik">Efor yolları</button>
+<button data-view="siralama">Puan / $ sıralaması</button>
+<button data-view="firmalar">Firma özeti</button>
+<label class="old"><input type="checkbox" id="archive" autocomplete="off"> Eski sürümleri göster</label>
+</div>
+<section id="plotView">
+<div class="plot">
+<div class="box"><svg id="paths" viewBox="0 0 980 460" role="img" aria-label="Modellerin düşünme kademelerine göre zekâ ve görev maliyeti"></svg></div>
+<div class="pinfo" id="pinfo"></div>
+</div>
+<aside>
+<div class="actions"><strong id="selected"></strong><button id="resetpaths">Sıfırla</button><button id="clearpaths">Temizle</button></div>
+<input type="search" class="search" id="find" placeholder="Model veya firma ara" aria-label="Grafikte model veya firma ara">
+<div class="pchips" id="pchips"></div>
+</aside>
+</section>
+<div id="filters" class="ctl" hidden>
+<div class="threshold">
+<label for="min">En az zekâ puanı</label>
+<div class="slide"><output id="minOut">45+</output><input type="range" id="min" min="0" max="65" step="1" value="45" aria-label="En az zekâ puanı"></div>
+<div class="opts presets" id="presets"></div>
+<button class="field" id="pick" aria-expanded="false" aria-controls="choose">Modeller · <span id="cnt"></span></button>
+</div>
+<div id="choose" hidden>
                 <div class="opts" id="firms"></div>
                 <details id="det">
                     <summary class="acts"><span class="link">Modelleri tek tek seç</span></summary>
@@ -188,28 +197,15 @@ footer a { color: var(--ink2); }
                 </details>
                 <div class="acts"><button class="link" data-all="1">Hepsini aç</button><button class="link" data-all="0">Hepsini kapat</button></div>
             </div>
-        </div>
-    </div>
 
-    <section style="margin-top:32px">
-        <h2>Efor yolları</h2>
-        <p class="note">İçi boş nokta low ayarını gösterir. Astra 6.3’te max sonrasında persistent da var. Bir noktaya gel ya da dokun: o fiyattan dikey çizgi iner, aynı paraya daha zeki bir ayar varsa altta yazar. Model eklemek için aşağıdaki adlara bas.</p>
-        <div class="card" style="margin-top:16px">
-            <div class="pinfo" id="pinfo"></div>
-            <div class="box" style="margin-top:0;padding-top:12px"><svg id="paths" viewBox="0 0 980 460" role="img" aria-label="Modellerin düşünme kademelerine göre zeka ve görev başı maliyet yolları"></svg></div>
-        </div>
-        <div class="pchips" id="pchips"></div>
-    </section>
-
-    <div class="card slip" id="slip" aria-label="OpenAI, Anthropic ve Google için en iyi oranlı modeller"></div>
-
-    <section>
-        <h2>Puan / $ sıralaması</h2>
+</div>
+<div class="card slip" id="slip" hidden></div>
+<section id="ranking" hidden>
         <p class="note" id="tcount"></p>
         <div class="card tw"><table>
             <thead><tr>
-                <th data-k="rank">Sıra</th><th data-k="name">Model</th><th data-k="firm">Firma</th>
-                <th data-k="fp">Puan / $</th><th data-k="iq">Zeka</th><th data-k="cost">Görev maliyeti</th><th data-k="per20">20 $ ile görev</th><th data-k="time">Süre (dk)</th>
+                <th data-k="rank">Sıra</th><th data-k="name">Model</th>
+                <th data-k="fp">Puan / $</th><th data-k="iq">Zeka</th><th data-k="cost">Görev maliyeti</th><th data-k="per20">20 $ ile görev</th><th data-k="time">Süre (dk)</th><th data-k="firm">Firma</th>
             </tr></thead>
             <tbody id="rows"></tbody>
         </table></div>
@@ -218,7 +214,7 @@ footer a { color: var(--ink2); }
     <footer>
         Veri: <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>, Intelligence Index v5.0.2, 12 Aralık 2026. † ile işaretli modeller için Kasım 2026 ölçümleri (v5.0.1) korunmuştur. Astra 6.3 persistent için süre yayımlanmadı. Maliyet, bir Intelligence Index görevinin API fiyatıyla ağırlıklı ortalama dolar maliyetidir; süre aynı görevin dakika cinsinden çıkarım süresidir. "20 $ ile görev" 20 doları bu maliyete böler; üyelik paketlerinin kotasını göstermez. Maliyeti yayınlanmamış modeller listede yok. Model adının yanındaki kademe düşünme eforudur.
     </footer>
-</div>
+</main>
 
 <script>
 const FIRMS = { A: "Anthropic", G: "Google", O: "OpenAI", M: "Meta", X: "xAI", K: "Kimi", Q: "Alibaba", D: "DeepSeek", Z: "Z AI", I: "Xiaomi", N: "MiniMax" };
@@ -343,9 +339,22 @@ const RAW = [
 ["MiniMax-M3.1-Flash","","N",29,0.49,18.9]
 ];
 const legacy = new Set(["Gemini 3.8 Flash", "GPT-6.2 Astra", "GPT-6 Astra", "GPT-6.1 Sol", "Muse Ember", "Qwen3.8 Max", "Qwen3.8 27B", "GLM-5.3"]);
-const M = RAW.map(([name, eff, firm, iq, cost, time], i) => ({ i, name, eff, firm, iq, cost, time, fp: iq / cost }));
+// Eski ölçümleri RAW içinde tut, sıralama ve grafiğin ikisinden de gizle.
+const hiddenModels = new Set(["Claude Fable 5.1", "GPT-6 Astra", "GPT-6.1 Sol", "Muse Ember", "Qwen3.8 Max", "GLM-5.3"]);
+const archive = document.getElementById('archive');
+archive.checked = new URLSearchParams(location.search).get('archive') === '1';
+archive.onchange = () => {
+    const url = new URL(location.href);
+    if (archive.checked) url.searchParams.set('archive','1');
+    else url.searchParams.delete('archive');
+    location.assign(url);
+};
+const M = RAW.filter(([name]) => archive.checked || !hiddenModels.has(name)).map(([name, eff, firm, iq, cost, time], i) => ({ i, name, eff, firm, iq, cost, time, fp: iq / cost }));
 const FAMS = {}; // firma -> model aileleri
 for (const m of M) { (FAMS[m.firm] ||= []); if (!FAMS[m.firm].includes(m.name)) FAMS[m.firm].push(m.name); }
+// Astra sürümlerini model seçicilerinde yan yana tut.
+FAMS.O = [...FAMS.O.filter(n => n.endsWith(" Astra")).sort((a,b) => b.localeCompare(a,"en",{numeric:true})),
+          ...FAMS.O.filter(n => !n.endsWith(" Astra"))];
 const ALL_FAMS = Object.values(FAMS).flat();
 
 const state = { min: 45, off: new Set(), sort: "fp", dir: -1 };
@@ -400,14 +409,19 @@ function render() {
     const frSet = new Set(frontier(ok).map((m) => m.i));
     const rankOf = new Map(ranked.map((m, k) => [m.i, k + 1])), key = state.sort;
     const val = (m) => (key === "rank" ? rankOf.get(m.i) : key === "name" ? m.name + m.eff : key === "firm" ? FIRMS[m.firm] : key === "per20" ? 20 / m.cost : m[key]);
-    const rows = [...ok].sort((a, b) => (val(a) == null) - (val(b) == null) || (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : b.fp - a.fp) * state.dir);
+    const rows = [...ok].sort((a, b) => {
+        const av = val(a), bv = val(b);
+        if (av == null || bv == null) return (av == null) - (bv == null);
+        const cmp = typeof av === "string" ? av.localeCompare(bv, "tr", {numeric:true}) : av - bv;
+        return cmp * state.dir || rankOf.get(a.i) - rankOf.get(b.i);
+    });
     $("rows").innerHTML = rows.map((m) => `<tr data-i="${m.i}"${m === win ? ' class="w"' : ""}>
         <td class="k n">${rankOf.get(m.i)}</td>
         <td class="m">${sw(m.firm)}<span>${m.name}${legacy.has(m.name) ? " †" : ""}${m.eff ? ` <span class="ef">${m.eff}</span>` : ""}</span>${frSet.has(m.i) ? '<span class="pf" title="Daha ucuza daha zekisi yok">sınırda</span>' : ""}</td>
-        <td class="fi">${FIRMS[m.firm]}</td><td class="fp n">${fpFmt(m.fp)}</td><td class="n">${m.iq}</td>
-        <td class="n">${usd(m.cost)}</td><td class="n">${20 / m.cost >= 10 ? nf(20 / m.cost) : nf(20 / m.cost, 1)}</td><td class="n">${m.time == null ? "—" : nf(m.time, 1)}</td></tr>`).join("")
+        <td class="fp n">${fpFmt(m.fp)}</td><td class="n">${m.iq}</td>
+        <td class="n">${usd(m.cost)}</td><td class="n">${20 / m.cost >= 10 ? nf(20 / m.cost) : nf(20 / m.cost, 1)}</td><td class="n">${m.time == null ? "—" : nf(m.time, 1)}</td><td class="fi">${FIRMS[m.firm]}</td></tr>`).join("")
         || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:32px">Gösterilecek model yok</td></tr>`;
-    $("tcount").textContent = `${ok.length} efor ayarı eşiği geçiyor, sıralamak için sütun başlığına tıkla`;
+    $("tcount").textContent = `${ok.length} efor ayarı eşiği geçiyor. Sıralamak için sütun başlığına tıkla.`;
     document.querySelectorAll("th").forEach((th) => {
         const on = th.dataset.k === key;
         on ? th.setAttribute("aria-sort", state.dir > 0 ? "ascending" : "descending") : th.removeAttribute("aria-sort");
@@ -441,11 +455,21 @@ const EORD = { "düşünmesiz": -1, low: 0, medium: 1, "": 2, high: 2, xhigh: 3,
 const LINES = {}; // model -> kademeleri
 for (const m of M) (LINES[m.name] ||= []).push(m);
 for (const a of Object.values(LINES)) a.sort((x, y) => EORD[x.eff] - EORD[y.eff] || x.cost - y.cost);
-const DEF_PATHS = ["GPT-6.3 Astra", "GPT-6.2 Sol", "GPT-6.2 Astra", "Claude Fable 5.2", "Claude Opus 5.5", "Claude Sonnet 5.5", "Gemini 4 Neon", "Gemini 4 Carbon", "Kimi K3.1 Pro", "DeepSeek V4.1 Flash"];
+const DEF_PATHS = ["GPT-6.3 Astra", "GPT-6.2 Astra", "GPT-6.2 Sol", "Claude Fable 5.2", "Claude Opus 5.5", "Claude Sonnet 5.5", "Gemini 4 Neon", "Gemini 4 Carbon", "Kimi K3.1 Pro", "DeepSeek V4.1 Flash"];
 const pOn = new Set(DEF_PATHS);
-try { const s = JSON.parse(localStorage.getItem("fp-paths") || "null"); if (Array.isArray(s)) { pOn.clear(); s.forEach((n) => LINES[n] && pOn.add(n)); } } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem("fp-paths") || "null"); if (Array.isArray(s)) { pOn.clear(); s.forEach((n) => LINES[n] && pOn.add(n)); if (s.length && !pOn.size) DEF_PATHS.forEach(n => pOn.add(n)); } } catch (e) {}
 const pSave = () => { try { localStorage.setItem("fp-paths", JSON.stringify([...pOn])); } catch (e) {} };
-const PW = 980, PH = 460, PL = 44, PR = 132, PT = 16, PB = 40;
+const PL = 35, PT = 16, PB = 40;
+let PW, PH, PR;
+function sizeGraph(){
+    const w = $("paths").parentElement.clientWidth;
+    if (!w) return;
+    PW = Math.max(330,w - 16);
+    PH = Math.max(365,Math.min(560,PW * .51));
+    PR = PW < 550 ? 24 : 147;
+    $("paths").setAttribute("viewBox", "0 0 " + PW + " " + PH);
+    drawPaths();
+}
 const pv = { sx: () => 0, sy: () => 0, pts: [], sel: null };
 const effTxt = (m) => (m.eff ? m.eff : "tek ayar");
 
@@ -458,9 +482,14 @@ function drawPaths() {
     const svg = $("paths"), pts = [...pOn].flatMap((n) => LINES[n]);
     pv.pts = pts;
     if (pv.sel && !pts.includes(pv.sel)) pv.sel = null;
-    $("pchips").innerHTML = Object.keys(FIRMS).flatMap((f) => FAMS[f].map((n) => `<button class="opt" data-p="${n}" aria-pressed="${pOn.has(n)}">${sw(f)}${fam(n)}</button>`)).join("")
-        + `<button class="link" data-p="*" style="margin-left:8px">Varsayılana dön</button>`;
-    if (!pts.length) { svg.innerHTML = `<text class="ax" x="${PW / 2}" y="${PH / 2}" text-anchor="middle">Aşağıdan model seç</text>`; info(null); return; }
+    $("selected").textContent = pOn.size + " model";
+    if (!$("pchips").children.length) $("pchips").innerHTML = Object.keys(FIRMS).flatMap((f) => FAMS[f].map((n) => `<button class="opt" data-p="${n}" aria-pressed="${pOn.has(n)}"><span class="check"></span>${sw(f)}${n}</button>`)).join("")
+        ;
+    for (const item of $("pchips").children) {
+        item.setAttribute("aria-pressed",pOn.has(item.dataset.p));
+        item.classList.toggle("highlight",pv.sel?.name === item.dataset.p);
+    }
+    if (!pts.length) { svg.innerHTML = `<text class="ax" x="${PW / 2}" y="${PH / 2}" text-anchor="middle">Grafik için model seç</text>`; info(null); return; }
     const iqs = pts.map((m) => m.iq), cs = pts.map((m) => m.cost);
     const y0 = Math.max(0, Math.floor((Math.min(...iqs) - 3) / 10) * 10), y1 = Math.ceil((Math.max(...iqs) + 3) / 10) * 10;
     const lx0 = Math.log10(Math.min(...cs)) - 0.15, lx1 = Math.log10(Math.max(...cs)) + 0.1;
@@ -470,6 +499,7 @@ function drawPaths() {
     let s = "";
     for (let v = y0; v <= y1; v += 10) s += `<line x1="${PL}" x2="${PW - PR}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--hair)"/><text x="${PL - 8}" y="${sy(v) + 4}" text-anchor="end">${v}</text>`;
     for (const c of [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50]) {
+        if (PW < 550 && ![0.01,0.05,0.2,1,5,20].includes(c)) continue;
         if (Math.log10(c) < lx0 || Math.log10(c) > lx1) continue;
         s += `<line x1="${sx(c)}" x2="${sx(c)}" y1="${PT}" y2="${PH - PB}" stroke="var(--hair)"/><text x="${sx(c)}" y="${PH - PB + 16}" text-anchor="middle">$${String(c).replace(".", ",")}</text>`;
     }
@@ -485,7 +515,7 @@ function drawPaths() {
             s += `<circle cx="${sx(p.cost)}" cy="${sy(p.iq)}" r="${big ? 7 : hollow ? 5 : 4}" fill="${hollow ? "var(--card)" : `var(--c${f})`}" stroke="var(--c${f})" stroke-width="2" opacity="${op}"/>`;
         }
         const last = a.reduce((x, y) => (y.cost > x.cost ? y : x));
-        labels.push({ x: sx(last.cost) + 10, y: sy(last.iq) + 4, t: fam(n), op });
+        if ((PW >= 550 && pOn.size <= 14) || sel?.name === n) labels.push({ x: sx(last.cost) + 10, y: sy(last.iq) + 4, t: fam(n), op });
     }
     // Ad etiketleri üst üste binmesin
     labels.sort((a, b) => a.y - b.y);
@@ -501,9 +531,9 @@ function drawPaths() {
 
 function info(p, alt) {
     const el = $("pinfo");
-    if (!p) { el.innerHTML = `Bir noktanın üzerine gel: o ayarın zekası, görev başı maliyeti ve aynı paraya daha zekisi var mı.`; return; }
+    if (!p) { el.innerHTML = `Her çizgi bir modeli, her nokta bir efor ayarını gösterir. İçi boş noktalar low ayarıdır. Aynı bütçedeki alternatifleri görmek için bir noktaya dokun.`; return; }
     el.innerHTML = `<div>${sw(p.firm)} <b>${p.name}</b> · ${effTxt(p)} <span class="mono">· zeka ${p.iq} · görev ${usd(p.cost)} · ${fpFmt(p.fp)} puan/$ · ${duration(p.time)}</span></div>`
-        + (alt ? `<div class="alt">Aynı paraya daha zekisi: <b>${alt.name}</b> · ${effTxt(alt)} <span class="mono">· zeka ${alt.iq} (+${alt.iq - p.iq}) · görev ${usd(alt.cost)}</span></div>`
+        + (alt ? `<div class="alt">Aynı bütçede daha yüksek puan: <b>${alt.name}</b> · ${effTxt(alt)} <span class="mono">· zeka ${alt.iq} (+${alt.iq - p.iq}) · görev ${usd(alt.cost)}</span></div>`
                : `<div class="alt best">Grafikteki modeller içinde bu fiyata bundan zekisi yok.</div>`);
 }
 
@@ -520,20 +550,65 @@ $("pchips").addEventListener("click", (e) => {
     const n = b.dataset.p;
     if (n === "*") { pOn.clear(); DEF_PATHS.forEach((x) => pOn.add(x)); }
     else pOn.has(n) ? pOn.delete(n) : pOn.add(n);
+    pv.sel = null;
     pSave(); drawPaths();
 });
 $("rows").addEventListener("pointerover", (e) => {
     const el = e.target.closest("[data-i]"); if (!el) return;
-    const m = M[+el.dataset.i]; if (pOn.has(m.name) && m !== pv.sel) { pv.sel = m; drawPaths(); }
+    const m = M[+el.dataset.i]; if (pOn.has(m.name) && m !== pv.sel) { pv.sel = m; }
 });
 
 let theme = "dark";
 try { theme = localStorage.getItem("theme") || "dark"; } catch (e) {}
 const applyTheme = () => { document.documentElement.setAttribute("data-theme", theme); $("theme").textContent = theme === "dark" ? "Açık tema" : "Koyu tema"; };
 $("theme").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; try { localStorage.setItem("theme", theme); } catch (e) {} applyTheme(); });
+$("find").oninput = () => {
+    const q = $("find").value.trim().toLowerCase();
+    for(const b of $("pchips").children){
+        const name = b.dataset.p;
+        b.hidden = !(name+" "+FIRMS[LINES[name][0].firm]).toLowerCase().includes(q);
+    }
+};
+function resetGraph(defaults){
+    $("find").value = "";
+    $("find").oninput();
+    pOn.clear();
+    if(defaults) DEF_PATHS.forEach(n=>pOn.add(n));
+    pv.sel=null;
+    pSave();
+    drawPaths();
+}
+$("clearpaths").onclick = () => resetGraph(false);
+$("resetpaths").onclick = () => resetGraph(true);
+$("pick").onclick = () => {
+    $("choose").hidden = !$("choose").hidden;
+    $("pick").setAttribute("aria-expanded",!$("choose").hidden);
+};
+$("paths").addEventListener("pointerleave",e=>{
+    if(e.pointerType==="mouse"){pv.sel=null;drawPaths();}
+});
+function showView(){
+    const view = ["siralama","firmalar"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "grafik";
+    document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.view===view));
+    $("plotView").hidden = view!=="grafik";
+    $("filters").hidden = view==="grafik";
+    $("slip").hidden = view!=="firmalar";
+    $("ranking").hidden = view!=="siralama";
+    if(view==="grafik") sizeGraph();
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{
+    history.replaceState(null,"","#"+b.dataset.view);
+    showView();
+});
+document.querySelectorAll("th[data-k]").forEach(th=>{
+    th.tabIndex=0;
+    th.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();th.click();}};
+});
+window.addEventListener("resize",sizeGraph);
+window.addEventListener("hashchange",showView);
 applyTheme();
 render();
-drawPaths();
+showView();
 </script>
 </body>
 </html>
