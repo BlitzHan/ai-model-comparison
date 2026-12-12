@@ -99,3 +99,16 @@ Object.assign(TRANSLATIONS.en, {
     "Gerçek CTF yarışmalarından Bayrak-Yakala siber güvenlik meydan okumaları.": "Capture-The-Flag cybersecurity challenges sourced from real CTF competitions testing offensive security skills.",
     "Gerçek yazılım zafiyetlerinden çalışan istismar üretme (Mythos 5 değeri; kalkanlı Fable daha düşük).": "Producing working exploits from real software vulnerabilities (Mythos 5 score; safeguarded Fable lower)."
 });
+
+Object.assign(TRANSLATIONS.en, {
+    "Gerçek yazılım projelerindeki kodlama görevleri.": "Coding tasks in real software projects.",
+    "Uzmanlık gerektiren bilim ve akıl yürütme soruları.": "Expert knowledge and reasoning questions.",
+    "İleri düzey fizik problemlerini çözme.": "Solving advanced physics problems.",
+    "Bilgi sorularında doğru yanıt oranı.": "Share of knowledge questions answered correctly.",
+    "Bilmediği sorularda yanlış bilgi vermekten kaçınma.": "Avoiding incorrect claims on unknown answers.",
+    "Uzun tıbbi belgeler üzerinden akıl yürütme.": "Reasoning over long medical documents.",
+    "Çevrim içi uygulamalarda iş akışlarını otomatikleştirme.": "Automating workflows in web applications.",
+    "Hukuk alanında gerçek iş görevleri.": "Real-world legal work.",
+    "Veri analizi gerektiren görevler.": "Data analysis tasks.",
+    "Takvim yönetimi ve planlama görevleri.": "Calendar management and scheduling."
+});

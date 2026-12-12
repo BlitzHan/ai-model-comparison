@@ -138,3 +138,20 @@ TRANSLATIONS.tr.sourceNote = 'AA · 12/26 ölçüm ayını gösterir. Terminal-B
 TRANSLATIONS.en.sourceNote = 'AA · 12/26 is the measurement month. Terminal-Bench 4.1 and December AA-Briefcase use max where available, then xhigh or high.';
 TRANSLATIONS.tr.archive = 'Eski sürümleri göster';
 TRANSLATIONS.en.archive = 'Show older versions';
+
+Object.assign(TRANSLATIONS.tr, {
+    allCategories:'Tüm kategoriler', measured:'Yalnız ölçülenler', close:'Kapat',
+    results:'modelin sonucu', oldModel:'Eski sürüm', otherScores:'modelin sonucunu aç',
+    resultNote:'Bu liste seçimin dışındaki modelleri de içerir. AA, Artificial Analysis ölçümünü ve kullanılan ayarı belirtir.',
+    legend:'Tüm sonuçlar için test adına tıkla. <b>Yeşil</b> en iyi sonucu gösterir. Fable ve Mythos ayrı değerlendirilir. Çizgi, ölçüm olmadığını belirtir.',
+    sourceNote:'AA · 12/26 ölçüm ayını gösterir. Test adına tıklayarak Artificial Analysis sonuçlarındaki model ayarını görebilirsin.',
+    winCountSubtitle:'Seçili kategoriler ve modeller arasındaki birincilikler. Fable ve Mythos hariç.'
+});
+Object.assign(TRANSLATIONS.en, {
+    allCategories:'All categories', measured:'With scores only', close:'Close',
+    results:'model results', oldModel:'Older version', otherScores:'model results',
+    resultNote:'Includes models outside your selection. AA identifies Artificial Analysis scores and the configuration used.',
+    legend:'Select a test name to see all results. <b>Green</b> marks the best score. Fable and Mythos are evaluated separately. A dash means no measurement.',
+    sourceNote:'AA · 12/26 is the measurement month. Select a test name to see the configuration for each Artificial Analysis score.',
+    winCountSubtitle:'Wins within the selected categories and models, excluding Fable and Mythos.'
+});

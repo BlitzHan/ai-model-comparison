@@ -787,7 +787,28 @@ const LLM_DATA = {
                         "grok47": "24.2%",
                         "musewonderfull": "55.6%",
                         "musewonder": "53.5%"
-                    }
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt63astra",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "deepseekv4pro0813",
+                        "minimaxm4",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
                 },
                 {
                     "id": "terminal_bench_4_0",
@@ -811,8 +832,32 @@ const LLM_DATA = {
                         "gemini37flash": "11.2%",
                         "glm53": "41.8%",
                         "grok46": "20.3%",
-                        "grok45": "12.4%"
-                    }
+                        "grok45": "12.4%",
+                        "fable52": "59.6%",
+                        "opus55": "59.6%",
+                        "sonnet55": "63.6%",
+                        "haiku55": "32.8%",
+                        "kimik31pro": "67.2%",
+                        "qwen4max": "48.5%",
+                        "deepseekv41flash": "33.8%",
+                        "deepseekv4pro0813": "14.1%",
+                        "grok47": "25.8%",
+                        "musewonderfull": "57.1%",
+                        "musewonder": "52.0%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "kimik31pro",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "deepseekv4pro0813",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
                 },
                 {
                     "id": "terminal_bench_hard",
@@ -856,8 +901,48 @@ const LLM_DATA = {
                         "gpt56sol": "22.4%",
                         "kimik3": "7.1%",
                         "glm53": "8.1%",
-                        "grok46": "7.1%"
-                    }
+                        "grok46": "7.1%",
+                        "fable52": "73.3%",
+                        "opus55": "59.0%",
+                        "sonnet55": "53.3%",
+                        "haiku55": "20.0%",
+                        "gpt63astra": "82.9%",
+                        "gpt62sol": "67.6%",
+                        "gemini4neon": "70.0%",
+                        "gemini4carbon": "64.8%",
+                        "gemini4hydrogen": "49.5%",
+                        "gemini4argon": "52.9%",
+                        "kimik31pro": "34.3%",
+                        "glm54": "24.8%",
+                        "qwen4max": "23.3%",
+                        "deepseekv41flash": "12.9%",
+                        "deepseekv4pro0813": "5.7%",
+                        "minimaxm4": "43.3%",
+                        "grok47": "11.4%",
+                        "musewonderfull": "37.1%",
+                        "musewonder": "25.7%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt63astra",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "deepseekv4pro0813",
+                        "minimaxm4",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
                 },
                 {
                     "id": "frontiercode_diamond",
@@ -911,6 +996,53 @@ const LLM_DATA = {
                         "gemini31pro": "3052",
                         "deepseekv4pro": "3206"
                     }
+                },
+                {
+                    "id": "frontiercode_2_0",
+                    "name": "FrontierCode-AA 2.0",
+                    "tooltip": "Gerçek yazılım projelerindeki kodlama görevleri.",
+                    "values": {
+                        "fable52": "48.8%",
+                        "opus55": "46.9%",
+                        "sonnet55": "41.9%",
+                        "haiku55": "34.9%",
+                        "gpt63astra": "48.4%",
+                        "gpt62sol": "44.4%",
+                        "gemini4neon": "44.4%",
+                        "gemini4carbon": "40.6%",
+                        "gemini4hydrogen": "39.0%",
+                        "gemini4argon": "25.7%",
+                        "kimik31pro": "25.5%",
+                        "glm54": "28.2%",
+                        "qwen4max": "26.5%",
+                        "deepseekv41flash": "28.2%",
+                        "deepseekv4pro0813": "17.1%",
+                        "minimaxm4": "32.9%",
+                        "grok47": "28.9%",
+                        "musewonderfull": "37.8%",
+                        "musewonder": "27.9%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt63astra",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "deepseekv4pro0813",
+                        "minimaxm4",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
                 }
             ]
         },
@@ -1020,8 +1152,12 @@ const LLM_DATA = {
                         "musewonder": "28.3%",
                         "musespark13": "24.9%",
                         "musespark12": "17.7%",
-                        "musespark11": "15.1%"
-                    }
+                        "musespark11": "15.1%",
+                        "fable52": "35.4%"
+                    },
+                    "aa": [
+                        "fable52"
+                    ]
                 },
                 {
                     "id": "scicode",
@@ -1078,8 +1214,12 @@ const LLM_DATA = {
                         "musewonder": "60.3%",
                         "musespark13": "58.8%",
                         "musespark12": "57.4%",
-                        "musespark11": "58.8%"
-                    }
+                        "musespark11": "58.8%",
+                        "fable52": "67.7%"
+                    },
+                    "aa": [
+                        "fable52"
+                    ]
                 },
                 {
                     "id": "humanity_s_last_exam",
@@ -1135,8 +1275,12 @@ const LLM_DATA = {
                         "musewonder": "50.1%",
                         "musespark13": "48.7%",
                         "musespark12": "45.5%",
-                        "musespark11": "46.2%"
-                    }
+                        "musespark11": "46.2%",
+                        "fable52": "74.3%"
+                    },
+                    "aa": [
+                        "fable52"
+                    ]
                 },
                 {
                     "id": "blueprint_bench_2",
@@ -1151,6 +1295,92 @@ const LLM_DATA = {
                         "gemini35flash": "33.6%",
                         "gemini31pro": "26.5%"
                     }
+                },
+                {
+                    "id": "hle_diamond",
+                    "name": "HLE-Diamond",
+                    "tooltip": "Uzmanlık gerektiren bilim ve akıl yürütme soruları.",
+                    "values": {
+                        "fable52": "80.2%",
+                        "opus55": "67.9%",
+                        "sonnet55": "53.3%",
+                        "haiku55": "29.6%",
+                        "gpt63astra": "73.9%",
+                        "gpt62sol": "64.0%",
+                        "gemini4neon": "71.3%",
+                        "gemini4carbon": "69.1%",
+                        "gemini4hydrogen": "58.8%",
+                        "gemini4argon": "56.7%",
+                        "kimik31pro": "37.3%",
+                        "glm54": "36.9%",
+                        "qwen4max": "44.9%",
+                        "deepseekv41flash": "25.3%",
+                        "deepseekv4pro0813": "19.5%",
+                        "minimaxm4": "43.7%",
+                        "grok47": "23.2%",
+                        "musewonderfull": "48.5%",
+                        "musewonder": "39.0%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt63astra",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "deepseekv4pro0813",
+                        "minimaxm4",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
+                },
+                {
+                    "id": "frontierphysics",
+                    "name": "FrontierPhysics",
+                    "tooltip": "İleri düzey fizik problemlerini çözme.",
+                    "values": {
+                        "fable52": "32.9%",
+                        "opus55": "23.9%",
+                        "sonnet55": "23.4%",
+                        "haiku55": "5.9%",
+                        "gpt62sol": "21.8%",
+                        "gemini4neon": "24.6%",
+                        "gemini4carbon": "12.7%",
+                        "gemini4hydrogen": "14.8%",
+                        "kimik31pro": "5.0%",
+                        "glm54": "2.2%",
+                        "qwen4max": "2.5%",
+                        "deepseekv41flash": "1.1%",
+                        "grok47": "5.7%",
+                        "musewonderfull": "15.7%",
+                        "musewonder": "10.3%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4hydrogen",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
                 }
             ]
         },
@@ -1169,8 +1399,28 @@ const LLM_DATA = {
                         "opus48": "59.3%",
                         "sonnet5": "58.7%",
                         "gpt56sol": "57.0%",
-                        "gpt55": "56.5%"
-                    }
+                        "gpt55": "56.5%",
+                        "fable52": "59.6%",
+                        "opus55": "57.0%",
+                        "sonnet55": "62.1%",
+                        "haiku55": "58.5%",
+                        "gpt62sol": "53.9%",
+                        "gemini4neon": "53.0%",
+                        "gemini4hydrogen": "52.6%",
+                        "gemini4argon": "49.1%",
+                        "grok47": "56.0%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "grok47"
+                    ]
                 },
                 {
                     "id": "healthbench_professional",
@@ -1188,8 +1438,22 @@ const LLM_DATA = {
                         "haiku55": "64.8%",
                         "gpt6astra": "63.4%",
                         "gpt56sol": "60.5%",
-                        "gpt55": "51.8%"
-                    }
+                        "gpt55": "51.8%",
+                        "fable52": "67.7%",
+                        "gpt62sol": "65.4%",
+                        "gemini4neon": "64.1%",
+                        "gemini4hydrogen": "60.6%",
+                        "gemini4argon": "55.1%",
+                        "grok47": "55.8%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "grok47"
+                    ]
                 },
                 {
                     "id": "biomysterybench_human",
@@ -1300,6 +1564,100 @@ const LLM_DATA = {
                         "grok420": "81.2%",
                         "grok4": "53.7%"
                     }
+                },
+                {
+                    "id": "omniscience_accuracy",
+                    "name": "AA-Omniscience · Accuracy",
+                    "tooltip": "Bilgi sorularında doğru yanıt oranı.",
+                    "values": {
+                        "fable52": "79.1%",
+                        "opus55": "65.5%",
+                        "sonnet55": "51.5%",
+                        "haiku55": "34.7%",
+                        "gpt63astra": "65.4%",
+                        "gpt62sol": "61.6%",
+                        "gemini4neon": "60.5%",
+                        "gemini4carbon": "58.3%",
+                        "gemini4hydrogen": "50.5%",
+                        "gemini4argon": "48.3%",
+                        "kimik31pro": "48.9%",
+                        "glm54": "26.0%",
+                        "qwen4max": "43.7%",
+                        "deepseekv41flash": "39.6%",
+                        "deepseekv4pro0813": "45.2%",
+                        "minimaxm4": "41.0%",
+                        "grok47": "42.7%",
+                        "musewonderfull": "41.0%",
+                        "musewonder": "38.0%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt63astra",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "deepseekv4pro0813",
+                        "minimaxm4",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
+                },
+                {
+                    "id": "omniscience_non_hallucination",
+                    "name": "AA-Omniscience · Non-hallucination",
+                    "tooltip": "Bilmediği sorularda yanlış bilgi vermekten kaçınma.",
+                    "values": {
+                        "fable52": "40.7%",
+                        "opus55": "49.7%",
+                        "sonnet55": "56.7%",
+                        "haiku55": "65.8%",
+                        "gpt63astra": "36.0%",
+                        "gpt62sol": "44.6%",
+                        "gemini4neon": "85.6%",
+                        "gemini4carbon": "88.6%",
+                        "gemini4hydrogen": "91.5%",
+                        "gemini4argon": "95.7%",
+                        "kimik31pro": "62.7%",
+                        "glm54": "88.1%",
+                        "qwen4max": "71.6%",
+                        "deepseekv41flash": "35.9%",
+                        "deepseekv4pro0813": "5.9%",
+                        "minimaxm4": "58.4%",
+                        "grok47": "80.0%",
+                        "musewonderfull": "82.4%",
+                        "musewonder": "79.1%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt63astra",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "deepseekv4pro0813",
+                        "minimaxm4",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
                 }
             ]
         },
@@ -1401,8 +1759,22 @@ const LLM_DATA = {
                         "gemini35flash": "83.6%",
                         "gemini31pro": "80.5%",
                         "gemini3pro": "81.0%",
-                        "minimaxm3": "78.1%"
-                    }
+                        "minimaxm3": "78.1%",
+                        "opus55": "87.7%",
+                        "gpt63astra": "88.5%",
+                        "kimik31pro": "83.9%",
+                        "glm54": "79.4%",
+                        "deepseekv41flash": "80.6%",
+                        "minimaxm4": "81.4%"
+                    },
+                    "aa": [
+                        "opus55",
+                        "gpt63astra",
+                        "kimik31pro",
+                        "glm54",
+                        "deepseekv41flash",
+                        "minimaxm4"
+                    ]
                 },
                 {
                     "id": "charxiv_reasoning_no_tools",
@@ -1617,6 +1989,49 @@ const LLM_DATA = {
                         "opus47": "93.6%",
                         "gpt55": "90.1%"
                     }
+                },
+                {
+                    "id": "mlcr_aa",
+                    "name": "MLCR-AA",
+                    "tooltip": "Uzun tıbbi belgeler üzerinden akıl yürütme.",
+                    "values": {
+                        "fable52": "43.9%",
+                        "opus55": "27.8%",
+                        "sonnet55": "41.7%",
+                        "haiku55": "35.0%",
+                        "gpt62sol": "37.2%",
+                        "gemini4neon": "31.7%",
+                        "gemini4carbon": "19.4%",
+                        "gemini4hydrogen": "21.1%",
+                        "gemini4argon": "13.9%",
+                        "kimik31pro": "38.3%",
+                        "glm54": "20.6%",
+                        "qwen4max": "19.4%",
+                        "deepseekv41flash": "26.7%",
+                        "minimaxm4": "33.9%",
+                        "grok47": "20.0%",
+                        "musewonderfull": "22.2%",
+                        "musewonder": "22.2%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "minimaxm4",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
                 }
             ]
         },
@@ -1698,6 +2113,53 @@ const LLM_DATA = {
                         "gemini35flash": "14.5%",
                         "gemini31pro": "9.6%"
                     }
+                },
+                {
+                    "id": "automationbench_aa",
+                    "name": "AutomationBench-AA",
+                    "tooltip": "Çevrim içi uygulamalarda iş akışlarını otomatikleştirme.",
+                    "values": {
+                        "fable52": "76.4%",
+                        "opus55": "69.5%",
+                        "sonnet55": "71.8%",
+                        "haiku55": "35.4%",
+                        "gpt63astra": "76.2%",
+                        "gpt62sol": "71.3%",
+                        "gemini4neon": "79.3%",
+                        "gemini4carbon": "77.8%",
+                        "gemini4hydrogen": "76.1%",
+                        "gemini4argon": "77.5%",
+                        "kimik31pro": "73.3%",
+                        "glm54": "69.4%",
+                        "qwen4max": "72.6%",
+                        "deepseekv41flash": "66.6%",
+                        "deepseekv4pro0813": "56.7%",
+                        "minimaxm4": "70.6%",
+                        "grok47": "65.6%",
+                        "musewonderfull": "71.3%",
+                        "musewonder": "68.1%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt63astra",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "deepseekv4pro0813",
+                        "minimaxm4",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
                 }
             ]
         },
@@ -1766,6 +2228,35 @@ const LLM_DATA = {
                         "gemini31pro": "99.3%",
                         "gemini3pro": "98.0%"
                     }
+                },
+                {
+                    "id": "aa_calendarbench",
+                    "name": "AA-CalendarBench",
+                    "tooltip": "Takvim yönetimi ve planlama görevleri.",
+                    "values": {
+                        "fable52": "84.6%",
+                        "opus55": "84.6%",
+                        "sonnet55": "84.6%",
+                        "haiku55": "7.7%",
+                        "gpt62sol": "76.9%",
+                        "gemini4neon": "76.9%",
+                        "gemini4hydrogen": "76.9%",
+                        "kimik31pro": "46.2%",
+                        "qwen4max": "15.4%",
+                        "deepseekv41flash": "23.1%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4hydrogen",
+                        "kimik31pro",
+                        "qwen4max",
+                        "deepseekv41flash"
+                    ]
                 }
             ]
         },
@@ -1863,6 +2354,66 @@ const LLM_DATA = {
                         "grok45": "$3.887",
                         "grok420": "$4.663"
                     }
+                },
+                {
+                    "id": "harvey_lab_aa",
+                    "name": "Harvey LAB-AA v1.1",
+                    "tooltip": "Hukuk alanında gerçek iş görevleri.",
+                    "values": {
+                        "fable52": "7.2%",
+                        "opus55": "4.2%",
+                        "sonnet55": "2.8%",
+                        "haiku55": "0.6%",
+                        "gpt63astra": "17.5%",
+                        "gpt62sol": "11.1%",
+                        "gemini4neon": "5.8%",
+                        "gemini4carbon": "3.9%",
+                        "gemini4argon": "3.9%",
+                        "qwen4max": "9.4%",
+                        "grok47": "9.4%",
+                        "musewonderfull": "13.1%",
+                        "musewonder": "10.0%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt63astra",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4argon",
+                        "qwen4max",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
+                },
+                {
+                    "id": "aa_analyst_agent",
+                    "name": "AA-AnalystAgent",
+                    "tooltip": "Veri analizi gerektiren görevler.",
+                    "values": {
+                        "opus55": "56.2%",
+                        "sonnet55": "57.5%",
+                        "haiku55": "53.8%",
+                        "gpt62sol": "53.8%",
+                        "gemini4argon": "48.8%",
+                        "kimik31pro": "38.8%",
+                        "qwen4max": "46.2%",
+                        "grok47": "52.5%"
+                    },
+                    "aa": [
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt62sol",
+                        "gemini4argon",
+                        "kimik31pro",
+                        "qwen4max",
+                        "grok47"
+                    ]
                 }
             ]
         },
@@ -1945,7 +2496,28 @@ const LLM_DATA = {
                         "grok47": "1630",
                         "musewonderfull": "1729",
                         "musewonder": "1659"
-                    }
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt63astra",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "deepseekv4pro0813",
+                        "minimaxm4",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
                 },
                 {
                     "id": "aa_briefcase_elo",
@@ -1999,8 +2571,48 @@ const LLM_DATA = {
                         "fable5": "29.8%",
                         "opus48": "22.5%",
                         "gpt55": "24.9%",
-                        "gemini31pro": "16.7%"
-                    }
+                        "gemini31pro": "16.7%",
+                        "fable52": "24.2%",
+                        "opus55": "26.2%",
+                        "sonnet55": "25.8%",
+                        "haiku55": "20.8%",
+                        "gpt63astra": "31.6%",
+                        "gpt62sol": "30.0%",
+                        "gemini4neon": "28.0%",
+                        "gemini4carbon": "28.4%",
+                        "gemini4hydrogen": "27.6%",
+                        "gemini4argon": "21.8%",
+                        "kimik31pro": "31.4%",
+                        "glm54": "21.6%",
+                        "qwen4max": "26.2%",
+                        "deepseekv41flash": "17.2%",
+                        "deepseekv4pro0813": "11.4%",
+                        "minimaxm4": "27.4%",
+                        "grok47": "20.0%",
+                        "musewonderfull": "32.6%",
+                        "musewonder": "30.6%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus55",
+                        "sonnet55",
+                        "haiku55",
+                        "gpt63astra",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "gemini4hydrogen",
+                        "gemini4argon",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash",
+                        "deepseekv4pro0813",
+                        "minimaxm4",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
                 }
             ]
         },
@@ -2033,5 +2645,26 @@ const LLM_DATA = {
                 }
             ]
         }
-    ]
+    ],
+    "aaSettings": {
+        "fable52": "Claude Fable 5.2 (max)",
+        "opus55": "Claude Opus 5.5 (max)",
+        "sonnet55": "Claude Sonnet 5.5 (max)",
+        "haiku55": "Claude Haiku 5.5 (max)",
+        "gpt63astra": "GPT-6.3 Astra (max)",
+        "gpt62sol": "GPT-6.2 Sol (max)",
+        "gemini4neon": "Gemini 4 Neon (xhigh)",
+        "gemini4carbon": "Gemini 4 Carbon (high)",
+        "gemini4hydrogen": "Gemini 4 Hydrogen (xhigh)",
+        "gemini4argon": "Gemini 4 Argon (high)",
+        "kimik31pro": "Kimi K3.1 Pro",
+        "glm54": "GLM-5.4 (max)",
+        "qwen4max": "Qwen4 Max",
+        "deepseekv41flash": "DeepSeek V4.1 Flash 1017 (max)",
+        "deepseekv4pro0813": "DeepSeek V4 Pro 0813 (max)",
+        "minimaxm4": "MiniMax-M4 (max)",
+        "grok47": "Grok 4.7 (xhigh)",
+        "musewonderfull": "Muse Wonder Full (max)",
+        "musewonder": "Muse Wonder (max)"
+    }
 };
