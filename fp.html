@@ -212,7 +212,7 @@ footer a { color: var(--ink2); }
     </section>
 
     <footer>
-        Veri: <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>, Intelligence Index v5.0.2, 12 Aralık 2026. † ile işaretli modeller için Kasım 2026 ölçümleri (v5.0.1) korunmuştur. Astra 6.3 persistent için süre yayımlanmadı. Maliyet, bir Intelligence Index görevinin API fiyatıyla ağırlıklı ortalama dolar maliyetidir; süre aynı görevin dakika cinsinden çıkarım süresidir. "20 $ ile görev" 20 doları bu maliyete böler; üyelik paketlerinin kotasını göstermez. Maliyeti yayınlanmamış modeller listede yok. Model adının yanındaki kademe düşünme eforudur.
+        Veri: <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>, Intelligence Index v5.0.2, 12 Aralık 2026. † ile işaretli modeller için Kasım 2026 ölçümleri (v5.0.1) korunmuştur. ‡ ile işaretli Gemini Helium ve DeepSeek V4.1 Flash 1214, 12 Aralık'tan sonra çıktığı için 19 Aralık 2026 ölçümleriyle (v5.1) eklendi; aynı modeller v5.1'de 3-4 puan daha düşük çıktığından bu ikisi listede olduğundan biraz geride görünebilir. Yalnızca en yüksek eforları için maliyet yayımlandı. Eski DeepSeek V4.1 Flash (1017) arşive alındı. Astra 6.3 persistent için süre yayımlanmadı. Maliyet, bir Intelligence Index görevinin API fiyatıyla ağırlıklı ortalama dolar maliyetidir; süre aynı görevin dakika cinsinden çıkarım süresidir. "20 $ ile görev" 20 doları bu maliyete böler; üyelik paketlerinin kotasını göstermez. Maliyeti yayınlanmamış modeller listede yok. Model adının yanındaki kademe düşünme eforudur.
     </footer>
 </main>
 
@@ -247,6 +247,7 @@ const RAW = [
 ["Gemini 4 Carbon","high","G",60,7.76,25.4],
 ["Gemini 4 Carbon","medium","G",58,6.59,22.0],
 ["Gemini 4 Carbon","low","G",54,7.19,20.6],
+["Gemini Helium","xhigh","G",55,3.8,10.6],
 ["Gemini 4 Hydrogen","xhigh","G",54,3.16,13.7],
 ["Gemini 4 Hydrogen","high","G",51,1.87,7.5],
 ["Gemini 4 Hydrogen","medium","G",41,0.8,3.4],
@@ -317,6 +318,7 @@ const RAW = [
 ["Qwen3.8 27B","medium","Q",17,2.16,32.7],
 ["Qwen3.8 27B","low","Q",16,1.91,27.5],
 ["Qwen3.8 27B","düşünmesiz","Q",10,3.77,19.2],
+["DeepSeek V4.1 Flash 1214","max","D",38,0.97,16.7],
 ["DeepSeek V4.1 Flash","max","D",32,0.6,11.1],
 ["DeepSeek V4.1 Flash","high","D",29,0.46,8.6],
 ["DeepSeek V4.1 Flash","düşünmesiz","D",19,0.43,5.5],
@@ -340,7 +342,9 @@ const RAW = [
 ];
 const legacy = new Set(["Gemini 3.8 Flash", "GPT-6.2 Astra", "GPT-6 Astra", "GPT-6.1 Sol", "Muse Ember", "Qwen3.8 Max", "Qwen3.8 27B", "GLM-5.3"]);
 // Eski ölçümleri RAW içinde tut, sıralama ve grafiğin ikisinden de gizle.
-const hiddenModels = new Set(["Claude Fable 5.1", "GPT-6 Astra", "GPT-6.1 Sol", "Muse Ember", "Qwen3.8 Max", "GLM-5.3"]);
+// v5.1 ile ölçülen modeller; aynı modeller v5.1'de v5.0.2'ye göre 3-4 puan düşük çıkıyor.
+const v51 = new Set(["Gemini Helium", "DeepSeek V4.1 Flash 1214"]);
+const hiddenModels = new Set(["Claude Fable 5.1", "DeepSeek V4.1 Flash", "GPT-6 Astra", "GPT-6.1 Sol", "Muse Ember", "Qwen3.8 Max", "GLM-5.3"]);
 const archive = document.getElementById('archive');
 archive.checked = new URLSearchParams(location.search).get('archive') === '1';
 archive.onchange = () => {
@@ -390,7 +394,7 @@ function render() {
     }).join("");
     $("fams").innerHTML = Object.entries(FIRMS).map(([f, n]) => `<div class="famrow"><span>${n}</span><div class="opts">${FAMS[f].map((a) => `<button class="opt" data-fam="${a}" aria-pressed="${!state.off.has(a)}">${sw(f)}${fam(a)}</button>`).join("")}</div></div>`).join("");
     $("cnt").textContent = `${ALL_FAMS.length - state.off.size} / ${ALL_FAMS.length} açık`;
-    $("meta").textContent = `${ALL_FAMS.length} model · ${M.length} efor ayarı · ${Object.keys(FIRMS).length} firma · 12 Aralık 2026`;
+    $("meta").textContent = `${ALL_FAMS.length} model · ${M.length} efor ayarı · ${Object.keys(FIRMS).length} firma · 12 Aralık 2026 (‡ 19 Aralık 2026)`;
 
     // Üç büyük sağlayıcının en iyi oranlı modelleri (her modelin en iyi efor ayarı)
     $("slip").innerHTML = ["O", "A", "G"].map((f) => {
@@ -417,7 +421,7 @@ function render() {
     });
     $("rows").innerHTML = rows.map((m) => `<tr data-i="${m.i}"${m === win ? ' class="w"' : ""}>
         <td class="k n">${rankOf.get(m.i)}</td>
-        <td class="m">${sw(m.firm)}<span>${m.name}${legacy.has(m.name) ? " †" : ""}${m.eff ? ` <span class="ef">${m.eff}</span>` : ""}</span>${frSet.has(m.i) ? '<span class="pf" title="Daha ucuza daha zekisi yok">sınırda</span>' : ""}</td>
+        <td class="m">${sw(m.firm)}<span>${m.name}${legacy.has(m.name) ? " †" : v51.has(m.name) ? " ‡" : ""}${m.eff ? ` <span class="ef">${m.eff}</span>` : ""}</span>${frSet.has(m.i) ? '<span class="pf" title="Daha ucuza daha zekisi yok">sınırda</span>' : ""}</td>
         <td class="fp n">${fpFmt(m.fp)}</td><td class="n">${m.iq}</td>
         <td class="n">${usd(m.cost)}</td><td class="n">${20 / m.cost >= 10 ? nf(20 / m.cost) : nf(20 / m.cost, 1)}</td><td class="n">${m.time == null ? "—" : nf(m.time, 1)}</td><td class="fi">${FIRMS[m.firm]}</td></tr>`).join("")
         || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:32px">Gösterilecek model yok</td></tr>`;
@@ -455,7 +459,7 @@ const EORD = { "düşünmesiz": -1, low: 0, medium: 1, "": 2, high: 2, xhigh: 3,
 const LINES = {}; // model -> kademeleri
 for (const m of M) (LINES[m.name] ||= []).push(m);
 for (const a of Object.values(LINES)) a.sort((x, y) => EORD[x.eff] - EORD[y.eff] || x.cost - y.cost);
-const DEF_PATHS = ["GPT-6.3 Astra", "GPT-6.2 Astra", "GPT-6.2 Sol", "Claude Fable 5.2", "Claude Opus 5.5", "Claude Sonnet 5.5", "Gemini 4 Neon", "Gemini 4 Carbon", "Kimi K3.1 Pro", "DeepSeek V4.1 Flash"];
+const DEF_PATHS = ["GPT-6.3 Astra", "GPT-6.2 Astra", "GPT-6.2 Sol", "Claude Fable 5.2", "Claude Opus 5.5", "Claude Sonnet 5.5", "Gemini 4 Neon", "Gemini 4 Carbon", "Kimi K3.1 Pro", "DeepSeek V4.1 Flash 1214"];
 const pOn = new Set(DEF_PATHS);
 try { const s = JSON.parse(localStorage.getItem("fp-paths") || "null"); if (Array.isArray(s)) { pOn.clear(); s.forEach((n) => LINES[n] && pOn.add(n)); if (s.length && !pOn.size) DEF_PATHS.forEach(n => pOn.add(n)); } } catch (e) {}
 const pSave = () => { try { localStorage.setItem("fp-paths", JSON.stringify([...pOn])); } catch (e) {} };
