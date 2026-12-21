@@ -1,12 +1,20 @@
-// Kaynaklar: prof-oguzergin/ai-model-timeline ve Artificial Analysis (12 Aralık 2026; DeepSeek V4.1 Flash 1214 ve Gemini Helium 19 Aralık 2026). hidden: true eski ölçümleri korur.
+// Kaynaklar: prof-oguzergin/ai-model-timeline ve Artificial Analysis (12 Aralık 2026; DeepSeek V4.1 Flash 1214 ve Gemini Helium 19 Aralık 2026; Opus 5.6, Sonnet 5.6 ve AutomationBench-AA satırı 21 Aralık 2026). hidden: true eski ölçümleri korur.
 const LLM_DATA = {
     "models": [
+        {
+            "id": "opus56",
+            "name": "Opus 5.6",
+            "company": "Anthropic",
+            "date": "Ara 26",
+            "color": "#f97316"
+        },
         {
             "id": "opus55",
             "name": "Opus 5.5",
             "company": "Anthropic",
             "date": "Eyl 26",
-            "color": "#f97316"
+            "color": "#71717a",
+            "hidden": true
         },
         {
             "id": "fable52",
@@ -80,11 +88,19 @@ const LLM_DATA = {
             "hidden": true
         },
         {
+            "id": "sonnet56",
+            "name": "Sonnet 5.6",
+            "company": "Anthropic",
+            "date": "Ara 26",
+            "color": "#fb923c"
+        },
+        {
             "id": "sonnet55",
             "name": "Sonnet 5.5",
             "company": "Anthropic",
             "date": "Eyl 26",
-            "color": "#fb923c"
+            "color": "#71717a",
+            "hidden": true
         },
         {
             "id": "sonnet5",
@@ -487,6 +503,7 @@ const LLM_DATA = {
         {
             "name": "Anthropic",
             "ids": [
+                "opus56",
                 "opus55",
                 "fable52",
                 "fable51",
@@ -497,6 +514,7 @@ const LLM_DATA = {
                 "opus47",
                 "opus46",
                 "opus45",
+                "sonnet56",
                 "sonnet55",
                 "sonnet5",
                 "sonnet46",
@@ -785,6 +803,8 @@ const LLM_DATA = {
                     "name": "Terminal-Bench 4.1",
                     "tooltip": "Artificial Analysis · 12/12/2026 · max / xhigh / high",
                     "values": {
+                        "opus56": "73.2%",
+                        "sonnet56": "62.6%",
                         "fable52": "61.6%",
                         "opus55": "59.1%",
                         "sonnet55": "65.2%",
@@ -808,6 +828,8 @@ const LLM_DATA = {
                         "musewonder": "53.5%"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -916,6 +938,8 @@ const LLM_DATA = {
                     "name": "Terminal-Bench-Science 0.1",
                     "tooltip": "Stanford onculugunde topluluk kiyasi; yasam, fizik, yer, matematik ve muhendislik bilimlerinden 70 arastirma gorevi. Kamu siralamasi. Fable 5.1 henuz siralamada yok; Anthropic kendi olcumunde %52.6 bildiriyor.",
                     "values": {
+                        "opus56": "77.6%",
+                        "sonnet56": "70.5%",
                         "fable5": "21.4%",
                         "opus5": "30.0%",
                         "opus48": "10.5%",
@@ -946,6 +970,8 @@ const LLM_DATA = {
                         "musewonder": "25.7%"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -1027,6 +1053,8 @@ const LLM_DATA = {
                     "name": "FrontierCode-AA 2.0",
                     "tooltip": "Gerçek yazılım projelerindeki kodlama görevleri.",
                     "values": {
+                        "opus56": "50.9%",
+                        "sonnet56": "48.9%",
                         "fable52": "48.8%",
                         "opus55": "46.9%",
                         "sonnet55": "41.9%",
@@ -1050,6 +1078,8 @@ const LLM_DATA = {
                         "musewonder": "27.9%"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -1330,6 +1360,8 @@ const LLM_DATA = {
                     "name": "HLE-Diamond",
                     "tooltip": "Uzmanlık gerektiren bilim ve akıl yürütme soruları.",
                     "values": {
+                        "opus56": "75.9%",
+                        "sonnet56": "65.7%",
                         "fable52": "80.2%",
                         "opus55": "67.9%",
                         "sonnet55": "53.3%",
@@ -1353,6 +1385,8 @@ const LLM_DATA = {
                         "musewonder": "39.0%"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -1381,6 +1415,8 @@ const LLM_DATA = {
                     "name": "FrontierPhysics",
                     "tooltip": "İleri düzey fizik problemlerini çözme.",
                     "values": {
+                        "opus56": "34.4%",
+                        "sonnet56": "26.0%",
                         "fable52": "32.9%",
                         "opus55": "23.9%",
                         "sonnet55": "23.4%",
@@ -1400,6 +1436,8 @@ const LLM_DATA = {
                         "musewonder": "10.3%"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -1430,6 +1468,8 @@ const LLM_DATA = {
                     "name": "HealthBench",
                     "tooltip": "Sağlık alanında soru yanıtlama ve klinik senaryolar.",
                     "values": {
+                        "opus56": "64.1%",
+                        "sonnet56": "62.7%",
                         "fable5": "62.7%",
                         "mythospreview": "61.1%",
                         "opus5": "57.8%",
@@ -1448,6 +1488,8 @@ const LLM_DATA = {
                         "grok47": "56.0%"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -1464,6 +1506,8 @@ const LLM_DATA = {
                     "name": "HealthBench Professional",
                     "tooltip": "Uzman hekim düzeyi klinik senaryolar (Mythos 5 değeri; kalkanlı Fable daha düşük).",
                     "values": {
+                        "opus56": "73.9%",
+                        "sonnet56": "73.6%",
                         "opus55": "65.6%",
                         "fable51": "62.1%",
                         "fable5": "66.0%",
@@ -1484,6 +1528,8 @@ const LLM_DATA = {
                         "grok47": "55.8%"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "gpt62sol",
                         "gemini4neon",
@@ -1607,6 +1653,8 @@ const LLM_DATA = {
                     "name": "AA-Omniscience · Accuracy",
                     "tooltip": "Bilgi sorularında doğru yanıt oranı.",
                     "values": {
+                        "opus56": "76.2%",
+                        "sonnet56": "71.6%",
                         "fable52": "79.1%",
                         "opus55": "65.5%",
                         "sonnet55": "51.5%",
@@ -1630,6 +1678,8 @@ const LLM_DATA = {
                         "musewonder": "38.0%"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -1658,6 +1708,8 @@ const LLM_DATA = {
                     "name": "AA-Omniscience · Non-hallucination",
                     "tooltip": "Bilmediği sorularda yanlış bilgi vermekten kaçınma.",
                     "values": {
+                        "opus56": "69.0%",
+                        "sonnet56": "65.4%",
                         "fable52": "40.7%",
                         "opus55": "49.7%",
                         "sonnet55": "56.7%",
@@ -1681,6 +1733,8 @@ const LLM_DATA = {
                         "musewonder": "79.1%"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -1773,6 +1827,10 @@ const LLM_DATA = {
                     "name": "ARC-AGI-3",
                     "tooltip": "Etkileşimli oyun benzeri ortamlar içeren en yeni ARC sürümü.",
                     "values": {
+                        "opus56": "81.4%",
+                        "sonnet56": "63.7%",
+                        "fable52": "65.7%",
+                        "gpt63astra": "83.0%",
                         "fable5": "2.1%",
                         "mythospreview": "0.3%",
                         "opus5": "30.2%",
@@ -2166,29 +2224,33 @@ const LLM_DATA = {
                     "name": "AutomationBench-AA",
                     "tooltip": "Çevrim içi uygulamalarda iş akışlarını otomatikleştirme.",
                     "values": {
-                        "fable52": "76.4%",
-                        "opus55": "69.5%",
-                        "sonnet55": "71.8%",
-                        "haiku55": "35.4%",
-                        "gpt63astra": "76.2%",
-                        "gpt62sol": "71.3%",
-                        "gemini4neon": "79.3%",
-                        "gemini4carbon": "77.8%",
+                        "opus56": "91.8%",
+                        "sonnet56": "83.4%",
+                        "fable52": "81.3%",
+                        "opus55": "64.7%",
+                        "sonnet55": "69.3%",
+                        "haiku55": "45.9%",
+                        "gpt63astra": "82.4%",
+                        "gpt62sol": "68.9%",
+                        "gemini4neon": "89.3%",
+                        "gemini4carbon": "77.5%",
                         "geminihelium": "85.2%",
-                        "gemini4hydrogen": "76.1%",
-                        "gemini4argon": "77.5%",
-                        "kimik31pro": "73.3%",
-                        "glm54": "69.4%",
-                        "qwen4max": "72.6%",
+                        "gemini4hydrogen": "85.4%",
+                        "gemini4argon": "76.6%",
+                        "kimik31pro": "73.2%",
+                        "glm54": "57.6%",
+                        "qwen4max": "73.6%",
                         "deepseekv41flash1214": "75.8%",
                         "deepseekv41flash": "66.6%",
-                        "deepseekv4pro0813": "56.7%",
-                        "minimaxm4": "70.6%",
-                        "grok47": "65.6%",
-                        "musewonderfull": "71.3%",
-                        "musewonder": "68.1%"
+                        "deepseekv4pro0813": "52.7%",
+                        "minimaxm4": "71.4%",
+                        "grok47": "68.7%",
+                        "musewonderfull": "66.8%",
+                        "musewonder": "56.0%"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -2411,6 +2473,8 @@ const LLM_DATA = {
                     "name": "Harvey LAB-AA v1.1",
                     "tooltip": "Hukuk alanında gerçek iş görevleri.",
                     "values": {
+                        "opus56": "6.7%",
+                        "sonnet56": "6.4%",
                         "fable52": "7.2%",
                         "opus55": "4.2%",
                         "sonnet55": "2.8%",
@@ -2426,6 +2490,8 @@ const LLM_DATA = {
                         "musewonder": "10.0%"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -2528,6 +2594,8 @@ const LLM_DATA = {
                     "name": "AA-Briefcase (Elo) · 12/26",
                     "tooltip": "Artificial Analysis · 12/12/2026 · max / xhigh / high",
                     "values": {
+                        "opus56": "1758",
+                        "sonnet56": "1732",
                         "fable52": "1776",
                         "opus55": "1791",
                         "sonnet55": "1805",
@@ -2551,6 +2619,8 @@ const LLM_DATA = {
                         "musewonder": "1659"
                     },
                     "aa": [
+                        "opus56",
+                        "sonnet56",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -2703,6 +2773,8 @@ const LLM_DATA = {
     ],
     "aaSettings": {
         "fable52": "Claude Fable 5.2 (max)",
+        "opus56": "Claude Opus 5.6 (max)",
+        "sonnet56": "Claude Sonnet 5.6 (max)",
         "opus55": "Claude Opus 5.5 (max)",
         "sonnet55": "Claude Sonnet 5.5 (max)",
         "haiku55": "Claude Haiku 5.5 (max)",
