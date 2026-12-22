@@ -1,4 +1,4 @@
-// Kaynaklar: prof-oguzergin/ai-model-timeline ve Artificial Analysis (12 Aralık 2026; DeepSeek V4.1 Flash 1214 ve Gemini Helium 19 Aralık 2026; Opus 5.6, Sonnet 5.6 ve AutomationBench-AA satırı 21 Aralık 2026). hidden: true eski ölçümleri korur.
+// Kaynaklar: prof-oguzergin/ai-model-timeline ve Artificial Analysis (12 Aralık 2026; DeepSeek V4.1 Flash 1214 ve Gemini Helium 19 Aralık 2026; Opus 5.6, Sonnet 5.6 ve AutomationBench-AA satırı 21 Aralık 2026; Kimi K3.2 Flash ve GPT-6.3 Astra ek ölçümleri 22 Aralık 2026). hidden: true eski ölçümleri korur.
 const LLM_DATA = {
     "models": [
         {
@@ -267,6 +267,13 @@ const LLM_DATA = {
             "date": "Kas 25",
             "color": "#71717a",
             "hidden": true
+        },
+        {
+            "id": "kimik32flash",
+            "name": "Kimi K3.2 Flash",
+            "company": "Moonshot",
+            "date": "Ara 26",
+            "color": "#a16207"
         },
         {
             "id": "kimik31pro",
@@ -579,6 +586,7 @@ const LLM_DATA = {
         {
             "name": "Moonshot",
             "ids": [
+                "kimik32flash",
                 "kimik31pro",
                 "kimik3",
                 "kimik26"
@@ -803,6 +811,7 @@ const LLM_DATA = {
                     "name": "Terminal-Bench 4.1",
                     "tooltip": "Artificial Analysis · 12/12/2026 · max / xhigh / high",
                     "values": {
+                        "kimik32flash": "57.1%",
                         "opus56": "73.2%",
                         "sonnet56": "62.6%",
                         "fable52": "61.6%",
@@ -828,6 +837,7 @@ const LLM_DATA = {
                         "musewonder": "53.5%"
                     },
                     "aa": [
+                        "kimik32flash",
                         "opus56",
                         "sonnet56",
                         "fable52",
@@ -938,6 +948,7 @@ const LLM_DATA = {
                     "name": "Terminal-Bench-Science 0.1",
                     "tooltip": "Stanford onculugunde topluluk kiyasi; yasam, fizik, yer, matematik ve muhendislik bilimlerinden 70 arastirma gorevi. Kamu siralamasi. Fable 5.1 henuz siralamada yok; Anthropic kendi olcumunde %52.6 bildiriyor.",
                     "values": {
+                        "kimik32flash": "33.3%",
                         "opus56": "77.6%",
                         "sonnet56": "70.5%",
                         "fable5": "21.4%",
@@ -970,6 +981,7 @@ const LLM_DATA = {
                         "musewonder": "25.7%"
                     },
                     "aa": [
+                        "kimik32flash",
                         "opus56",
                         "sonnet56",
                         "fable52",
@@ -1053,6 +1065,7 @@ const LLM_DATA = {
                     "name": "FrontierCode-AA 2.0",
                     "tooltip": "Gerçek yazılım projelerindeki kodlama görevleri.",
                     "values": {
+                        "kimik32flash": "30.3%",
                         "opus56": "50.9%",
                         "sonnet56": "48.9%",
                         "fable52": "48.8%",
@@ -1078,6 +1091,7 @@ const LLM_DATA = {
                         "musewonder": "27.9%"
                     },
                     "aa": [
+                        "kimik32flash",
                         "opus56",
                         "sonnet56",
                         "fable52",
@@ -1360,6 +1374,7 @@ const LLM_DATA = {
                     "name": "HLE-Diamond",
                     "tooltip": "Uzmanlık gerektiren bilim ve akıl yürütme soruları.",
                     "values": {
+                        "kimik32flash": "39.3%",
                         "opus56": "75.9%",
                         "sonnet56": "65.7%",
                         "fable52": "80.2%",
@@ -1385,6 +1400,7 @@ const LLM_DATA = {
                         "musewonder": "39.0%"
                     },
                     "aa": [
+                        "kimik32flash",
                         "opus56",
                         "sonnet56",
                         "fable52",
@@ -1415,6 +1431,8 @@ const LLM_DATA = {
                     "name": "FrontierPhysics",
                     "tooltip": "İleri düzey fizik problemlerini çözme.",
                     "values": {
+                        "gpt63astra": "35.2%",
+                        "kimik32flash": "10.4%",
                         "opus56": "34.4%",
                         "sonnet56": "26.0%",
                         "fable52": "32.9%",
@@ -1436,6 +1454,8 @@ const LLM_DATA = {
                         "musewonder": "10.3%"
                     },
                     "aa": [
+                        "gpt63astra",
+                        "kimik32flash",
                         "opus56",
                         "sonnet56",
                         "fable52",
@@ -1468,6 +1488,7 @@ const LLM_DATA = {
                     "name": "HealthBench",
                     "tooltip": "Sağlık alanında soru yanıtlama ve klinik senaryolar.",
                     "values": {
+                        "gpt63astra": "53.5%",
                         "opus56": "64.1%",
                         "sonnet56": "62.7%",
                         "fable5": "62.7%",
@@ -1488,6 +1509,7 @@ const LLM_DATA = {
                         "grok47": "56.0%"
                     },
                     "aa": [
+                        "gpt63astra",
                         "opus56",
                         "sonnet56",
                         "fable52",
@@ -1506,6 +1528,7 @@ const LLM_DATA = {
                     "name": "HealthBench Professional",
                     "tooltip": "Uzman hekim düzeyi klinik senaryolar (Mythos 5 değeri; kalkanlı Fable daha düşük).",
                     "values": {
+                        "gpt63astra": "62.6%",
                         "opus56": "73.9%",
                         "sonnet56": "73.6%",
                         "opus55": "65.6%",
@@ -1528,6 +1551,7 @@ const LLM_DATA = {
                         "grok47": "55.8%"
                     },
                     "aa": [
+                        "gpt63astra",
                         "opus56",
                         "sonnet56",
                         "fable52",
@@ -1653,6 +1677,7 @@ const LLM_DATA = {
                     "name": "AA-Omniscience · Accuracy",
                     "tooltip": "Bilgi sorularında doğru yanıt oranı.",
                     "values": {
+                        "kimik32flash": "35.8%",
                         "opus56": "76.2%",
                         "sonnet56": "71.6%",
                         "fable52": "79.1%",
@@ -1678,6 +1703,7 @@ const LLM_DATA = {
                         "musewonder": "38.0%"
                     },
                     "aa": [
+                        "kimik32flash",
                         "opus56",
                         "sonnet56",
                         "fable52",
@@ -1708,6 +1734,7 @@ const LLM_DATA = {
                     "name": "AA-Omniscience · Non-hallucination",
                     "tooltip": "Bilmediği sorularda yanlış bilgi vermekten kaçınma.",
                     "values": {
+                        "kimik32flash": "69.2%",
                         "opus56": "69.0%",
                         "sonnet56": "65.4%",
                         "fable52": "40.7%",
@@ -1733,6 +1760,7 @@ const LLM_DATA = {
                         "musewonder": "79.1%"
                     },
                     "aa": [
+                        "kimik32flash",
                         "opus56",
                         "sonnet56",
                         "fable52",
@@ -1855,6 +1883,7 @@ const LLM_DATA = {
                     "name": "MMMU-Pro (Çok Modal)",
                     "tooltip": "Çok disiplinli çok kipli anlama (metin, görsel, çizelge).",
                     "values": {
+                        "kimik32flash": "82.8%",
                         "opus46": "73.9%",
                         "sonnet46": "74.5%",
                         "gpt55": "81.2%",
@@ -1871,6 +1900,7 @@ const LLM_DATA = {
                         "minimaxm4": "81.4%"
                     },
                     "aa": [
+                        "kimik32flash",
                         "opus55",
                         "gpt63astra",
                         "kimik31pro",
@@ -2098,6 +2128,7 @@ const LLM_DATA = {
                     "name": "MLCR-AA",
                     "tooltip": "Uzun tıbbi belgeler üzerinden akıl yürütme.",
                     "values": {
+                        "gpt63astra": "41.1%",
                         "fable52": "43.9%",
                         "opus55": "27.8%",
                         "sonnet55": "41.7%",
@@ -2118,6 +2149,7 @@ const LLM_DATA = {
                         "musewonder": "22.2%"
                     },
                     "aa": [
+                        "gpt63astra",
                         "fable52",
                         "opus55",
                         "sonnet55",
@@ -2224,6 +2256,7 @@ const LLM_DATA = {
                     "name": "AutomationBench-AA",
                     "tooltip": "Çevrim içi uygulamalarda iş akışlarını otomatikleştirme.",
                     "values": {
+                        "kimik32flash": "75.7%",
                         "opus56": "91.8%",
                         "sonnet56": "83.4%",
                         "fable52": "81.3%",
@@ -2249,6 +2282,7 @@ const LLM_DATA = {
                         "musewonder": "56.0%"
                     },
                     "aa": [
+                        "kimik32flash",
                         "opus56",
                         "sonnet56",
                         "fable52",
@@ -2594,6 +2628,7 @@ const LLM_DATA = {
                     "name": "AA-Briefcase (Elo) · 12/26",
                     "tooltip": "Artificial Analysis · 12/12/2026 · max / xhigh / high",
                     "values": {
+                        "kimik32flash": "1747",
                         "opus56": "1758",
                         "sonnet56": "1732",
                         "fable52": "1776",
@@ -2619,6 +2654,7 @@ const LLM_DATA = {
                         "musewonder": "1659"
                     },
                     "aa": [
+                        "kimik32flash",
                         "opus56",
                         "sonnet56",
                         "fable52",
@@ -2785,6 +2821,7 @@ const LLM_DATA = {
         "geminihelium": "Gemini Helium (xhigh)",
         "gemini4hydrogen": "Gemini 4 Hydrogen (xhigh)",
         "gemini4argon": "Gemini 4 Argon (high)",
+        "kimik32flash": "Kimi K3.2 Flash",
         "kimik31pro": "Kimi K3.1 Pro",
         "glm54": "GLM-5.4 (max)",
         "qwen4max": "Qwen4 Max",
