@@ -212,7 +212,7 @@ footer a { color: var(--ink2); }
     </section>
 
     <footer>
-        Veri: <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>, Intelligence Index v5.0.2, 12 Aralık 2026. † ile işaretli modeller için Kasım 2026 ölçümleri (v5.0.1) korunmuştur. ‡ ile işaretli modeller 12 Aralık'tan sonra çıktığı için v5.1 ölçümleriyle eklendi (Gemini Helium ve DeepSeek V4.1 Flash 1214: 19 Aralık, Claude Opus 5.6 ve Sonnet 5.6: 21 Aralık 2026); aynı modeller v5.1'de 3-4 puan daha düşük çıktığından bunlar listede olduğundan biraz geride görünebilir. Opus 5.6 ve Sonnet 5.6 için süre henüz yayımlanmadı; Opus 5.5 ve Sonnet 5.5 arşive alındı. Gemini Helium'un beş eforu da eklendi; DeepSeek V4.1 Flash 1214 için Artificial Analysis yalnızca max ve high eforlarını ölçtü, high için maliyet ve süre yayımlamadığından yalnızca max listede. Eski DeepSeek V4.1 Flash (1017) arşive alındı. Astra 6.3 persistent için süre yayımlanmadı. Maliyet, bir Intelligence Index görevinin API fiyatıyla ağırlıklı ortalama dolar maliyetidir; süre aynı görevin dakika cinsinden çıkarım süresidir. "20 $ ile görev" 20 doları bu maliyete böler; üyelik paketlerinin kotasını göstermez. Maliyeti yayınlanmamış modeller listede yok. Model adının yanındaki kademe düşünme eforudur.
+        Veri: <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>, Intelligence Index v5.0.2, 12 Aralık 2026. † ile işaretli modeller için Kasım 2026 ölçümleri (v5.0.1) korunmuştur. ‡ ile işaretli modeller 12 Aralık'tan sonra çıktığı için v5.1 ölçümleriyle eklendi (Gemini Helium ve DeepSeek V4.1 Flash 1214: 19 Aralık, Claude Opus 5.6 ve Sonnet 5.6: 21 Aralık 2026); aynı modeller v5.1'de 3-4 puan daha düşük çıktığından bunlar listede olduğundan biraz geride görünebilir. Opus 5.6 ve Sonnet 5.6 için süre henüz yayımlanmadı. Gemini Helium'un beş eforu da eklendi; DeepSeek V4.1 Flash 1214 için Artificial Analysis yalnızca max ve high eforlarını ölçtü, high için maliyet ve süre yayımlamadığından yalnızca max listede. Eski DeepSeek V4.1 Flash (1017) arşive alındı. Astra 6.3 persistent için süre yayımlanmadı. Maliyet, bir Intelligence Index görevinin API fiyatıyla ağırlıklı ortalama dolar maliyetidir; süre aynı görevin dakika cinsinden çıkarım süresidir. "20 $ ile görev" 20 doları bu maliyete böler; üyelik paketlerinin kotasını göstermez. Maliyeti yayınlanmamış modeller listede yok. Model adının yanındaki kademe düşünme eforudur.
     </footer>
 </main>
 
@@ -358,7 +358,7 @@ const legacy = new Set(["Gemini 3.8 Flash", "GPT-6.2 Astra", "GPT-6 Astra", "GPT
 // Eski ölçümleri RAW içinde tut, sıralama ve grafiğin ikisinden de gizle.
 // v5.1 ile ölçülen modeller; aynı modeller v5.1'de v5.0.2'ye göre 3-4 puan düşük çıkıyor.
 const v51 = new Set(["Gemini Helium", "DeepSeek V4.1 Flash 1214", "Claude Opus 5.6", "Claude Sonnet 5.6"]);
-const hiddenModels = new Set(["Claude Fable 5.1", "Claude Opus 5.5", "Claude Sonnet 5.5", "DeepSeek V4.1 Flash", "GPT-6 Astra", "GPT-6.1 Sol", "Muse Ember", "Qwen3.8 Max", "GLM-5.3"]);
+const hiddenModels = new Set(["Claude Fable 5.1", "DeepSeek V4.1 Flash", "GPT-6 Astra", "GPT-6.1 Sol", "Muse Ember", "Qwen3.8 Max", "GLM-5.3"]);
 const archive = document.getElementById('archive');
 archive.checked = new URLSearchParams(location.search).get('archive') === '1';
 archive.onchange = () => {
