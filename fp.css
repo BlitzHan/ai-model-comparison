@@ -15,3 +15,4 @@ aside{border-left:1px solid var(--hair);padding-left:18px;min-width:0}aside .act
 }
 .old{margin-left:auto;color:var(--ink2);font-size:13px;cursor:pointer}.old input{vertical-align:middle;accent-color:var(--accent)}
 @media(max-width:700px){.views{flex-wrap:wrap}.old{order:-1;width:100%;font-size:12px}}
+.box{position:relative}.ptip{position:absolute;z-index:2;pointer-events:none;white-space:nowrap;padding:6px 10px;background:var(--raise);border:1px solid var(--hair2);border-radius:5px;font-size:12px;line-height:1.5;color:var(--ink2)}.ptip b{color:var(--ink);font-weight:600}
