@@ -1,4 +1,4 @@
-// Kaynaklar: prof-oguzergin/ai-model-timeline ve Artificial Analysis (12 Aralık 2026; DeepSeek V4.1 Flash 1214 ve Gemini Helium 19 Aralık 2026; Opus 5.6, Sonnet 5.6 ve AutomationBench-AA satırı 21 Aralık 2026; Kimi K3.2 Flash ve GPT-6.3 Astra ek ölçümleri 22 Aralık 2026). hidden: true eski ölçümleri korur.
+// Kaynaklar: prof-oguzergin/ai-model-timeline ve Artificial Analysis (12 Aralık 2026; DeepSeek V4.1 Flash 1214 ve Gemini Helium 19 Aralık 2026; Opus 5.6, Sonnet 5.6 ve AutomationBench-AA satırı 21 Aralık 2026; Kimi K3.2 Flash ve GPT-6.3 Astra ek ölçümleri 22 Aralık 2026; görünen modellerin AA v5.1.1 değerleri ve GDP.pdf v1.1 satırı 29 Aralık 2026). hidden: true eski ölçümleri korur.
 const LLM_DATA = {
     "models": [
         {
@@ -809,30 +809,30 @@ const LLM_DATA = {
                 {
                     "id": "terminal_bench_4_1",
                     "name": "Terminal-Bench 4.1",
-                    "tooltip": "Artificial Analysis · 12/12/2026 · max / xhigh / high",
+                    "tooltip": "Artificial Analysis · 29/12/2026 · max / xhigh / high",
                     "values": {
-                        "kimik32flash": "57.1%",
-                        "opus56": "73.2%",
+                        "kimik32flash": "58.6%",
+                        "opus56": "73.7%",
                         "sonnet56": "62.6%",
-                        "fable52": "61.6%",
+                        "fable52": "62.1%",
                         "opus55": "59.1%",
                         "sonnet55": "65.2%",
-                        "haiku55": "33.3%",
+                        "haiku55": "34.3%",
                         "gpt63astra": "66.2%",
                         "gpt62sol": "60.1%",
                         "gemini4neon": "65.2%",
-                        "gemini4carbon": "66.2%",
-                        "geminihelium": "61.6%",
-                        "gemini4hydrogen": "55.1%",
+                        "gemini4carbon": "66.7%",
+                        "geminihelium": "62.1%",
+                        "gemini4hydrogen": "56.1%",
                         "gemini4argon": "58.1%",
-                        "kimik31pro": "68.2%",
+                        "kimik31pro": "69.2%",
                         "glm54": "46.5%",
-                        "qwen4max": "47.5%",
-                        "deepseekv41flash1214": "53.0%",
+                        "qwen4max": "49.5%",
+                        "deepseekv41flash1214": "55.6%",
                         "deepseekv41flash": "32.3%",
                         "deepseekv4pro0813": "14.1%",
-                        "minimaxm4": "56.1%",
-                        "grok47": "24.2%",
+                        "minimaxm4": "58.6%",
+                        "grok47": "25.3%",
                         "musewonderfull": "55.6%",
                         "musewonder": "53.5%"
                     },
@@ -948,9 +948,9 @@ const LLM_DATA = {
                     "name": "Terminal-Bench-Science 0.1",
                     "tooltip": "Stanford onculugunde topluluk kiyasi; yasam, fizik, yer, matematik ve muhendislik bilimlerinden 70 arastirma gorevi. Kamu siralamasi. Fable 5.1 henuz siralamada yok; Anthropic kendi olcumunde %52.6 bildiriyor.",
                     "values": {
-                        "kimik32flash": "33.3%",
-                        "opus56": "77.6%",
-                        "sonnet56": "70.5%",
+                        "kimik32flash": "37.6%",
+                        "opus56": "80.0%",
+                        "sonnet56": "71.0%",
                         "fable5": "21.4%",
                         "opus5": "30.0%",
                         "opus48": "10.5%",
@@ -958,27 +958,27 @@ const LLM_DATA = {
                         "kimik3": "7.1%",
                         "glm53": "8.1%",
                         "grok46": "7.1%",
-                        "fable52": "73.3%",
+                        "fable52": "74.8%",
                         "opus55": "59.0%",
                         "sonnet55": "53.3%",
                         "haiku55": "20.0%",
                         "gpt63astra": "82.9%",
                         "gpt62sol": "67.6%",
-                        "gemini4neon": "70.0%",
-                        "gemini4carbon": "64.8%",
-                        "geminihelium": "59.0%",
-                        "gemini4hydrogen": "49.5%",
+                        "gemini4neon": "71.9%",
+                        "gemini4carbon": "65.7%",
+                        "geminihelium": "62.4%",
+                        "gemini4hydrogen": "55.2%",
                         "gemini4argon": "52.9%",
                         "kimik31pro": "34.3%",
                         "glm54": "24.8%",
                         "qwen4max": "23.3%",
-                        "deepseekv41flash1214": "30.5%",
+                        "deepseekv41flash1214": "41.4%",
                         "deepseekv41flash": "12.9%",
                         "deepseekv4pro0813": "5.7%",
-                        "minimaxm4": "43.3%",
-                        "grok47": "11.4%",
+                        "minimaxm4": "46.2%",
+                        "grok47": "13.3%",
                         "musewonderfull": "37.1%",
-                        "musewonder": "25.7%"
+                        "musewonder": "28.6%"
                     },
                     "aa": [
                         "kimik32flash",
@@ -1434,7 +1434,7 @@ const LLM_DATA = {
                         "gpt63astra": "35.2%",
                         "kimik32flash": "10.4%",
                         "opus56": "34.4%",
-                        "sonnet56": "26.0%",
+                        "sonnet56": "27.0%",
                         "fable52": "32.9%",
                         "opus55": "23.9%",
                         "sonnet55": "23.4%",
@@ -1451,7 +1451,8 @@ const LLM_DATA = {
                         "deepseekv41flash": "1.1%",
                         "grok47": "5.7%",
                         "musewonderfull": "15.7%",
-                        "musewonder": "10.3%"
+                        "musewonder": "10.3%",
+                        "minimaxm4": "4.6%"
                     },
                     "aa": [
                         "gpt63astra",
@@ -1474,7 +1475,8 @@ const LLM_DATA = {
                         "deepseekv41flash",
                         "grok47",
                         "musewonderfull",
-                        "musewonder"
+                        "musewonder",
+                        "minimaxm4"
                     ]
                 }
             ]
@@ -2146,7 +2148,11 @@ const LLM_DATA = {
                         "minimaxm4": "33.9%",
                         "grok47": "20.0%",
                         "musewonderfull": "22.2%",
-                        "musewonder": "22.2%"
+                        "musewonder": "22.2%",
+                        "opus56": "58.9%",
+                        "sonnet56": "47.8%",
+                        "geminihelium": "35.6%",
+                        "kimik32flash": "25.6%"
                     },
                     "aa": [
                         "gpt63astra",
@@ -2167,7 +2173,11 @@ const LLM_DATA = {
                         "minimaxm4",
                         "grok47",
                         "musewonderfull",
-                        "musewonder"
+                        "musewonder",
+                        "opus56",
+                        "sonnet56",
+                        "geminihelium",
+                        "kimik32flash"
                     ]
                 }
             ]
@@ -2552,7 +2562,7 @@ const LLM_DATA = {
                         "gpt62sol": "53.8%",
                         "gemini4argon": "48.8%",
                         "kimik31pro": "38.8%",
-                        "qwen4max": "46.2%",
+                        "qwen4max": "46.3%",
                         "grok47": "52.5%"
                     },
                     "aa": [
@@ -2626,30 +2636,30 @@ const LLM_DATA = {
                 {
                     "id": "aa_briefcase_202612",
                     "name": "AA-Briefcase (Elo) · 12/26",
-                    "tooltip": "Artificial Analysis · 12/12/2026 · max / xhigh / high",
+                    "tooltip": "Artificial Analysis · 29/12/2026 · max / xhigh / high",
                     "values": {
                         "kimik32flash": "1747",
-                        "opus56": "1758",
-                        "sonnet56": "1732",
-                        "fable52": "1776",
+                        "opus56": "1756",
+                        "sonnet56": "1731",
+                        "fable52": "1778",
                         "opus55": "1791",
                         "sonnet55": "1805",
-                        "haiku55": "1568",
-                        "gpt63astra": "1753",
-                        "gpt62sol": "1608",
-                        "gemini4neon": "1692",
+                        "haiku55": "1567",
+                        "gpt63astra": "1748",
+                        "gpt62sol": "1607",
+                        "gemini4neon": "1691",
                         "gemini4carbon": "1611",
-                        "geminihelium": "1753",
-                        "gemini4hydrogen": "1563",
-                        "gemini4argon": "1481",
-                        "kimik31pro": "1664",
-                        "glm54": "1653",
-                        "qwen4max": "1679",
-                        "deepseekv41flash1214": "1634",
+                        "geminihelium": "1751",
+                        "gemini4hydrogen": "1560",
+                        "gemini4argon": "1480",
+                        "kimik31pro": "1662",
+                        "glm54": "1652",
+                        "qwen4max": "1676",
+                        "deepseekv41flash1214": "1632",
                         "deepseekv41flash": "1570",
-                        "deepseekv4pro0813": "1251",
-                        "minimaxm4": "1627",
-                        "grok47": "1630",
+                        "deepseekv4pro0813": "1250",
+                        "minimaxm4": "1623",
+                        "grok47": "1629",
                         "musewonderfull": "1729",
                         "musewonder": "1659"
                     },
@@ -2723,6 +2733,53 @@ const LLM_DATA = {
                         "musespark12": "1354",
                         "musespark11": "868"
                     }
+                },
+                {
+                    "id": "gdp_pdf_1_1",
+                    "name": "GDP.pdf v1.1",
+                    "tooltip": "GDP.pdf'in Aralık 2026 sürümü: uzun mesleki PDF'ler üzerinde araçlı ajan görevleri. v1.0 ile doğrudan karşılaştırılamaz.",
+                    "values": {
+                        "fable52": "43.6%",
+                        "opus56": "42.0%",
+                        "sonnet56": "39.2%",
+                        "haiku55": "35.8%",
+                        "gpt63astra": "47.6%",
+                        "gpt62sol": "44.8%",
+                        "gemini4neon": "41.0%",
+                        "gemini4carbon": "41.2%",
+                        "geminihelium": "37.4%",
+                        "gemini4hydrogen": "38.0%",
+                        "kimik32flash": "49.0%",
+                        "kimik31pro": "50.6%",
+                        "glm54": "42.8%",
+                        "qwen4max": "35.0%",
+                        "deepseekv41flash1214": "38.8%",
+                        "minimaxm4": "35.6%",
+                        "grok47": "45.2%",
+                        "musewonderfull": "50.0%",
+                        "musewonder": "46.2%"
+                    },
+                    "aa": [
+                        "fable52",
+                        "opus56",
+                        "sonnet56",
+                        "haiku55",
+                        "gpt63astra",
+                        "gpt62sol",
+                        "gemini4neon",
+                        "gemini4carbon",
+                        "geminihelium",
+                        "gemini4hydrogen",
+                        "kimik32flash",
+                        "kimik31pro",
+                        "glm54",
+                        "qwen4max",
+                        "deepseekv41flash1214",
+                        "minimaxm4",
+                        "grok47",
+                        "musewonderfull",
+                        "musewonder"
+                    ]
                 },
                 {
                     "id": "gdp_pdf_vision",
@@ -2821,8 +2878,8 @@ const LLM_DATA = {
         "geminihelium": "Gemini Helium (xhigh)",
         "gemini4hydrogen": "Gemini 4 Hydrogen (xhigh)",
         "gemini4argon": "Gemini 4 Argon (high)",
-        "kimik32flash": "Kimi K3.2 Flash",
-        "kimik31pro": "Kimi K3.1 Pro",
+        "kimik32flash": "Kimi K3.2 Flash (max)",
+        "kimik31pro": "Kimi K3.1 Pro (max)",
         "glm54": "GLM-5.4 (max)",
         "qwen4max": "Qwen4 Max",
         "deepseekv41flash1214": "DeepSeek V4.1 Flash 1214 (max)",

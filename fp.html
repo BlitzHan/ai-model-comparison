@@ -185,7 +185,7 @@ footer a { color: var(--ink2); }
 <div id="filters" class="ctl" hidden>
 <div class="threshold">
 <label for="min">En az zekâ puanı</label>
-<div class="slide"><output id="minOut">45+</output><input type="range" id="min" min="0" max="65" step="1" value="45" aria-label="En az zekâ puanı"></div>
+<div class="slide"><output id="minOut">40+</output><input type="range" id="min" min="0" max="65" step="1" value="40" aria-label="En az zekâ puanı"></div>
 <div class="opts presets" id="presets"></div>
 <button class="field" id="pick" aria-expanded="false" aria-controls="choose">Modeller · <span id="cnt"></span></button>
 </div>
@@ -212,151 +212,160 @@ footer a { color: var(--ink2); }
     </section>
 
     <footer>
-        Veri: <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>, Intelligence Index v5.0.2, 12 Aralık 2026. † ile işaretli modeller için Kasım 2026 ölçümleri (v5.0.1) korunmuştur. ‡ ile işaretli modeller v5.1 ölçümleridir (Gemini Helium ve DeepSeek V4.1 Flash 1214: 19 Aralık; GPT-6.3 Astra, Claude Opus 5.6 ve Sonnet 5.6: 22 Aralık 2026); aynı modeller v5.1'de 3-4 puan daha düşük çıktığından bunlar listede olduğundan biraz geride görünebilir. Opus 5.6 low ve medium yuvarlanınca aynı puanı alıyor (58,7 ve 58,9). Gemini Helium'un beş eforu da eklendi; DeepSeek V4.1 Flash 1214 için Artificial Analysis yalnızca max ve high eforlarını ölçtü, high için maliyet ve süre yayımlamadığından yalnızca max listede. Eski DeepSeek V4.1 Flash (1017) arşive alındı. GPT-6.3 Astra persistent için v5.1 puanı, Kimi K3.2 Flash (43 puan) için maliyet yayımlanmadığından ikisi listede yok. Maliyet, bir Intelligence Index görevinin API fiyatıyla ağırlıklı ortalama dolar maliyetidir; süre aynı görevin dakika cinsinden çıkarım süresidir. "20 $ ile görev" 20 doları bu maliyete böler; üyelik paketlerinin kotasını göstermez. Maliyeti yayınlanmamış modeller listede yok. Model adının yanındaki kademe düşünme eforudur.
+        Veri: <a href="https://artificialanalysis.ai/leaderboards/models" target="_blank" rel="noopener">Artificial Analysis</a>, Intelligence Index v5.1.1, 29 Aralık 2026. † ile işaretli modeller bu sürümde henüz ölçülmedi; Kasım-Aralık 2026'daki v5.0.x değerleri duruyor. Aynı modeller v5.1.1'de genelde 3-4 puan daha düşük çıktığından bunlar olduğundan iyi görünebilir; bu yüzden "sınırda" işaretine ve grafikteki alternatif önerisine katılmazlar. Yalnızca bazı eforları yeniden ölçülen modellerin eski eforları "Eski sürümleri göster" ile açılır. Opus 5.6 low ve medium yuvarlanınca aynı puanı alıyor (58,7 ve 58,9). Muse Wonder Full (46 puan) için maliyet yayımlanmadı. Maliyet, bir Intelligence Index görevinin API fiyatıyla ağırlıklı ortalama dolar maliyetidir; süre aynı görevin dakika cinsinden çıkarım süresidir. "20 $ ile görev" 20 doları bu maliyete böler; üyelik paketlerinin kotasını göstermez. Maliyeti yayınlanmamış modeller listede yok. Model adının yanındaki kademe düşünme eforudur.
     </footer>
 </main>
 
 <script>
 const FIRMS = { A: "Anthropic", G: "Google", O: "OpenAI", M: "Meta", X: "xAI", K: "Kimi", Q: "Alibaba", D: "DeepSeek", Z: "Z AI", I: "Xiaomi", N: "MiniMax" };
-// [model, efor, firma, zeka, görev başı $, görev başı dk]
+// [model, efor, firma, zeka, görev başı $, görev başı dk, 1 = v5.1.1'de ölçülmedi (v5.0.x değeri)]
 const RAW = [
-["Claude Fable 5.2","max","A",65,26.54,42.1],
-["Claude Fable 5.2","xhigh","A",62,14.83,24.9],
-["Claude Fable 5.2","high","A",62,9.08,15.3],
-["Claude Fable 5.2","medium","A",56,3.8,6.7],
-["Claude Fable 5.2","low","A",54,3.1,5.6],
-["Claude Opus 5.6","max","A",65,11.56,26.1],
-["Claude Opus 5.6","xhigh","A",62,3.48,8.8],
-["Claude Opus 5.6","high","A",61,2.2,5.7],
-["Claude Opus 5.6","medium","A",59,1.62,4.6],
-["Claude Opus 5.6","low","A",59,1.44,4.2],
-["Claude Opus 5.5","max","A",59,10.04,24.8],
-["Claude Opus 5.5","xhigh","A",58,6.05,15.4],
-["Claude Opus 5.5","high","A",52,3.46,9.2],
-["Claude Opus 5.5","medium","A",48,2.45,6.8],
-["Claude Opus 5.5","low","A",35,0.98,3.0],
-["Claude Sonnet 5.6","max","A",59,7.89,21.9],
-["Claude Sonnet 5.6","xhigh","A",57,2.83,10.3],
-["Claude Sonnet 5.6","high","A",54,1.42,5.9],
+["Claude Fable 5.2","max","A",62,32.67,51.8],
+["Claude Fable 5.2","xhigh","A",59,18.22,30.6],
+["Claude Fable 5.2","high","A",58,11,18.8],
+["Claude Fable 5.2","medium","A",54,4.57,8.5],
+["Claude Fable 5.2","low","A",51,3.74,7.2],
+["Claude Opus 5.6","max","A",65,11.54,26.9],
+["Claude Opus 5.6","xhigh","A",62,3.48,9.7],
+["Claude Opus 5.6","high","A",61,2.2,6.4],
+["Claude Opus 5.6","medium","A",59,1.62,4.8],
+["Claude Opus 5.6","low","A",59,1.44,4.4],
+["Claude Opus 5.5","max","A",55,12.22,28.7],
+["Claude Opus 5.5","xhigh","A",54,7.4,18.9],
+["Claude Opus 5.5","high","A",48,4.17,10.8],
+["Claude Opus 5.5","medium","A",45,2.91,8.4],
+["Claude Opus 5.5","low","A",32,1.16,3.7],
+["Claude Sonnet 5.6","max","A",59,7.96,21.9],
+["Claude Sonnet 5.6","xhigh","A",57,2.84,10.4],
+["Claude Sonnet 5.6","high","A",54,1.42,6],
 ["Claude Sonnet 5.6","medium","A",49,0.74,3.4],
-["Claude Sonnet 5.6","low","A",46,0.56,2.7],
-["Claude Sonnet 5.5","max","A",55,10.02,32.5],
-["Claude Sonnet 5.5","xhigh","A",50,4.09,14.5],
-["Claude Sonnet 5.5","high","A",41,1.64,7.0],
-["Claude Sonnet 5.5","medium","A",31,0.78,3.7],
-["Claude Sonnet 5.5","low","A",26,0.51,2.5],
-["Claude Haiku 5.5","max","A",37,1.87,14.6],
-["Claude Haiku 5.5","xhigh","A",35,1.09,9.7],
-["Claude Haiku 5.5","high","A",30,0.66,6.5],
-["Claude Haiku 5.5","medium","A",25,0.34,4.1],
-["Claude Haiku 5.5","low","A",19,0.12,2.2],
-["Gemini 4 Neon","xhigh","G",62,6.44,21.0],
-["Gemini 4 Neon","high","G",60,3.74,12.6],
-["Gemini 4 Neon","medium","G",55,1.9,6.8],
-["Gemini 4 Neon","low","G",44,0.88,3.1],
-["Gemini 4 Carbon","high","G",60,7.76,25.4],
-["Gemini 4 Carbon","medium","G",58,6.59,22.0],
-["Gemini 4 Carbon","low","G",54,7.19,20.6],
-["Gemini Helium","xhigh","G",55,3.8,10.6],
-["Gemini Helium","high","G",50,2.28,6.1],
-["Gemini Helium","medium","G",40,0.91,2.8],
-["Gemini Helium","low","G",25,0.21,1.0],
-["Gemini Helium","minimal","G",21,0.15,0.7],
-["Gemini 4 Hydrogen","xhigh","G",54,3.16,13.7],
-["Gemini 4 Hydrogen","high","G",51,1.87,7.5],
-["Gemini 4 Hydrogen","medium","G",41,0.8,3.4],
-["Gemini 4 Hydrogen","low","G",27,0.37,1.3],
-["Gemini 4 Argon","high","G",51,7.06,32.9],
-["Gemini 4 Argon","medium","G",48,8.63,28.7],
-["Gemini 3.5 Flash-Lite","","G",12,0.69,1.5],
-["Gemini 3.8 Flash","high","G",31,7.77,14.6],
-["Gemini 3.8 Flash","medium","G",30,6.26,12.1],
-["GPT-6.3 Astra","max","O",61,8.06,16.4],
-["GPT-6.3 Astra","xhigh","O",59,3.37,7.5],
-["GPT-6.3 Astra","high","O",58,2.39,5.1],
-["GPT-6.3 Astra","medium","O",54,1.2,3],
+["Claude Sonnet 5.6","low","A",46,0.56,2.6],
+["Claude Sonnet 5.5","max","A",52,12.24,37.9],
+["Claude Sonnet 5.5","xhigh","A",46,4.94,17.7],
+["Claude Sonnet 5.5","high","A",38,1.98,8.9],
+["Claude Sonnet 5.5","medium","A",28,0.94,4.7],
+["Claude Sonnet 5.5","low","A",23,0.63,3.3],
+["Claude Haiku 5.5","max","A",34,2.28,18.3],
+["Claude Haiku 5.5","xhigh","A",31,1.33,11.3],
+["Claude Haiku 5.5","high","A",26,0.84,7.9],
+["Claude Haiku 5.5","medium","A",22,0.46,5.3],
+["Claude Haiku 5.5","low","A",17,0.18,2.9],
+["Gemini 4 Neon","xhigh","G",59,10.81,23.3],
+["Gemini 4 Neon","high","G",57,4.36,14.5],
+["Gemini 4 Neon","medium","G",51,3.58,7.5],
+["Gemini 4 Neon","low","G",39,1.02,3.5],
+["Gemini 4 Carbon","high","G",55,8.75,29.4],
+["Gemini 4 Carbon","medium","G",53,7.45,24.7],
+["Gemini 4 Carbon","low","G",50,8.05,20.8],
+["Gemini Helium","xhigh","G",55,3.8,12.8],
+["Gemini Helium","high","G",50,2.25,7.3],
+["Gemini Helium","medium","G",40,0.91,3.3],
+["Gemini Helium","low","G",25,0.27,1.2],
+["Gemini Helium","minimal","G",21,0.18,0.9],
+["Gemini 4 Hydrogen","xhigh","G",51,3.74,15.8],
+["Gemini 4 Hydrogen","high","G",47,2.19,8.5],
+["Gemini 4 Hydrogen","medium","G",36,0.95,4],
+["Gemini 4 Hydrogen","low","G",22,0.41,1.4],
+["Gemini 4 Argon","high","G",51,7.06,32.9,1],
+["Gemini 4 Argon","medium","G",48,8.63,28.7,1],
+["Gemini 3.5 Flash-Lite","","G",12,0.69,1.5,1],
+["Gemini 3.8 Flash","high","G",31,7.77,14.6,1],
+["Gemini 3.8 Flash","medium","G",30,6.26,12.1,1],
+["GPT-6.3 Astra","persistent","O",61,30.53,29.1],
+["GPT-6.3 Astra","max","O",61,8.71,15.9],
+["GPT-6.3 Astra","xhigh","O",59,3.38,7.7],
+["GPT-6.3 Astra","high","O",58,2.39,5],
+["GPT-6.3 Astra","medium","O",54,1.2,2.8],
 ["GPT-6.3 Astra","low","O",39,0.41,1.2],
-["GPT-6.2 Sol","max","O",57,1.01,12.4],
-["GPT-6.2 Sol","xhigh","O",56,0.65,7.4],
-["GPT-6.2 Sol","high","O",55,0.56,6.3],
-["GPT-6.2 Sol","medium","O",52,0.41,4.1],
-["GPT-6.2 Sol","low","O",41,0.18,1.8],
-["GPT-6.1 Terra","max","O",51,0.96,16.3],
-["GPT-6.1 Terra","xhigh","O",45,0.4,7.1],
-["GPT-6.1 Terra","high","O",43,0.26,4.6],
-["GPT-6.1 Terra","medium","O",38,0.17,3.1],
-["GPT-6.1 Terra","low","O",29,0.07,1.3],
-["GPT-6.1 Terra","düşünmesiz","O",30,0.23,2.8],
-["GPT-6 Luna","max","O",28,0.2,8.5],
-["GPT-6 Luna","xhigh","O",23,0.14,5.2],
-["GPT-6 Luna","high","O",21,0.08,4.1],
-["GPT-6 Luna","medium","O",18,0.05,2.5],
-["GPT-6 Luna","low","O",10,0.01,0.5],
-["GPT-6 Luna","düşünmesiz","O",9,0.1,1.4],
-["gpt-oss-120b","high","O",4,0.35,6.1],
-["GPT-6.2 Astra","max","O",62,4.0,11.5],
-["GPT-6.2 Astra","xhigh","O",62,2.52,6.5],
-["GPT-6.2 Astra","high","O",60,2.07,5.1],
-["GPT-6.2 Astra","medium","O",57,1.62,3.8],
-["GPT-6.2 Astra","low","O",46,0.66,1.5],
-["GPT-6 Astra","max","O",57,6.24,23.0],
-["GPT-6 Astra","xhigh","O",55,3.66,11.4],
-["GPT-6 Astra","high","O",55,3.24,9.9],
-["GPT-6 Astra","medium","O",52,2.73,7.0],
-["GPT-6 Astra","low","O",43,1.42,3.8],
-["GPT-6.1 Sol","max","O",55,1.27,19.7],
-["GPT-6.1 Sol","xhigh","O",52,0.76,9.2],
-["GPT-6.1 Sol","high","O",50,0.59,6.4],
-["GPT-6.1 Sol","medium","O",46,0.36,3.8],
-["GPT-6.1 Sol","low","O",35,0.16,1.7],
-["Muse Wonder","max","M",44,6.95,15.6],
-["Muse Wonder","high","M",41,4.56,11.1],
-["Muse Ember 1.1","max","M",41,0.08,6.1],
-["Muse Spark Open","xhigh","M",25,1.77,5.6],
-["Muse Glimmer","high","M",6,0.15,5.4],
-["Muse Ember","max","M",36,0.14,3.2],
-["Muse Ember","xhigh","M",34,0.12,2.8],
-["Grok 4.7","xhigh","X",35,12.43,17.5],
-["Grok 4.7","high","X",35,9.39,16.2],
-["Grok 4.7","low","X",31,3.72,7.5],
-["Kimi K3.1 Pro","","K",47,3.68,39.9],
-["Qwen4 Max","","Q",43,3.27,19.0],
-["Qwen3.8-Flash-Next","","Q",28,0.57,27.9],
-["Qwen4 35B A3B","xhigh","Q",25,0.55,29.2],
-["Qwen4 35B A3B","high","Q",23,0.41,21.9],
-["Qwen4 35B A3B","low","Q",23,0.39,27.3],
-["Qwen4 35B A3B","düşünmesiz","Q",14,0.65,13.7],
-["Qwen3.8 Max","","Q",34,10.02,58.3],
-["Qwen3.8 27B","xhigh","Q",20,3.53,39.9],
-["Qwen3.8 27B","medium","Q",17,2.16,32.7],
-["Qwen3.8 27B","low","Q",16,1.91,27.5],
-["Qwen3.8 27B","düşünmesiz","Q",10,3.77,19.2],
-["DeepSeek V4.1 Flash 1214","max","D",38,0.97,16.7],
-["DeepSeek V4.1 Flash","max","D",32,0.6,11.1],
-["DeepSeek V4.1 Flash","high","D",29,0.46,8.6],
-["DeepSeek V4.1 Flash","düşünmesiz","D",19,0.43,5.5],
-["DeepSeek V4 Pro","max","D",23,1.77,18.2],
-["DeepSeek V4 Pro","high","D",21,0.85,13.4],
-["DeepSeek V4 Pro","düşünmesiz","D",13,0.98,14.8],
-["GLM-5.4","max","Z",42,5.08,14.0],
-["GLM-5.4","high","Z",36,3.3,10.3],
-["GLM-5.4","low","Z",31,2.71,9.3],
-["GLM-5.3-Flash","max","Z",28,0.58,38.0],
-["GLM-5.3","max","Z",32,5.01,29.6],
-["GLM-5.3","low","Z",23,1.57,15.4],
-["MiMo-V2.6-Pro","","I",30,0.26,45.2],
-["MiMo-V2.6-Flash","","I",27,0.13,61.3],
-["MiniMax-M4","max","N",47,1.74,31.8],
-["MiniMax-M4","xhigh","N",42,1.81,29.1],
-["MiniMax-M4","high","N",40,1.57,28.0],
-["MiniMax-M4","medium","N",41,1.43,25.7],
-["MiniMax-M4","low","N",40,1.32,23.4],
-["MiniMax-M3.1-Flash","","N",29,0.49,18.9]
+["GPT-6.2 Sol","max","O",54,1.14,9.2],
+["GPT-6.2 Sol","xhigh","O",52,0.73,5.8],
+["GPT-6.2 Sol","high","O",51,0.65,5.1],
+["GPT-6.2 Sol","medium","O",48,0.47,3.6],
+["GPT-6.2 Sol","low","O",36,0.22,1.8],
+["GPT-6.1 Terra","max","O",47,1.08,14.8],
+["GPT-6.1 Terra","xhigh","O",41,0.46,7.2],
+["GPT-6.1 Terra","high","O",38,0.31,5],
+["GPT-6.1 Terra","medium","O",34,0.2,3.3],
+["GPT-6.1 Terra","low","O",25,0.078,1.4],
+["GPT-6.1 Terra","düşünmesiz","O",28,0.27,2.8],
+["GPT-6 Luna","max","O",24,0.27,10.7],
+["GPT-6 Luna","xhigh","O",21,0.16,6.7],
+["GPT-6 Luna","high","O",19,0.11,5.3],
+["GPT-6 Luna","medium","O",16,0.052,3.2],
+["GPT-6 Luna","low","O",9,0.0048,0.5],
+["GPT-6 Luna","düşünmesiz","O",9,0.16,2.1],
+["gpt-oss-120b","high","O",4,0.35,6.1,1],
+["GPT-6.2 Astra","max","O",62,4,11.5,1],
+["GPT-6.2 Astra","xhigh","O",62,2.52,6.5,1],
+["GPT-6.2 Astra","high","O",60,2.07,5.1,1],
+["GPT-6.2 Astra","medium","O",57,1.62,3.8,1],
+["GPT-6.2 Astra","low","O",46,0.66,1.5,1],
+["GPT-6 Astra","max","O",57,6.24,23,1],
+["GPT-6 Astra","xhigh","O",55,3.66,11.4,1],
+["GPT-6 Astra","high","O",55,3.24,9.9,1],
+["GPT-6 Astra","medium","O",52,2.73,7,1],
+["GPT-6 Astra","low","O",43,1.42,3.8,1],
+["GPT-6.1 Sol","max","O",55,1.27,19.7,1],
+["GPT-6.1 Sol","xhigh","O",52,0.76,9.2,1],
+["GPT-6.1 Sol","high","O",50,0.59,6.4,1],
+["GPT-6.1 Sol","medium","O",46,0.36,3.8,1],
+["GPT-6.1 Sol","low","O",35,0.16,1.7,1],
+["Muse Wonder","max","M",40,8.32,7.6],
+["Muse Wonder","high","M",37,5.64,5.8],
+["Muse Ember 1.1","max","M",37,0.093,6.5],
+["Muse Ember 1.1","xhigh","M",36,0.08,6],
+["Muse Ember 1.1","high","M",34,0.066,4.9],
+["Muse Spark Open","xhigh","M",25,1.77,5.6,1],
+["Muse Glimmer","high","M",6,0.15,5.4,1],
+["Muse Ember","max","M",36,0.14,3.2,1],
+["Muse Ember","xhigh","M",34,0.12,2.8,1],
+["Grok 4.7","xhigh","X",34,16.07,31.4],
+["Grok 4.7","high","X",34,13.13,26.2],
+["Grok 4.7","low","X",28,4.38,12.3],
+["Kimi K3.2 Flash","max","K",44,1.64,35.6],
+["Kimi K3.2 Flash","xhigh","K",41,0.96,19.8],
+["Kimi K3.2 Flash","high","K",39,0.8,15],
+["Kimi K3.2 Flash","medium","K",33,0.59,12.6],
+["Kimi K3.2 Flash","low","K",28,0.35,7.6],
+["Kimi K3.1 Pro","max","K",43,4.55,38],
+["Qwen4 Max","","Q",39,2.38,23.4],
+["Qwen3.8-Flash-Next","","Q",28,0.57,27.9,1],
+["Qwen4 35B A3B","xhigh","Q",24,0.24,49.6],
+["Qwen4 35B A3B","high","Q",23,0.41,21.9,1],
+["Qwen4 35B A3B","low","Q",23,0.39,27.3,1],
+["Qwen4 35B A3B","düşünmesiz","Q",14,0.25,20.8],
+["Qwen3.8 Max","","Q",34,10.02,58.3,1],
+["Qwen3.8 27B","xhigh","Q",20,3.53,39.9,1],
+["Qwen3.8 27B","medium","Q",17,2.16,32.7,1],
+["Qwen3.8 27B","low","Q",16,1.91,27.5,1],
+["Qwen3.8 27B","düşünmesiz","Q",10,3.77,19.2,1],
+["DeepSeek V4.1 Flash 1214","max","D",40,1.17,22.7],
+["DeepSeek V4.1 Flash 1214","high","D",37,1.14,20.7],
+["DeepSeek V4.1 Flash 1214","low","D",35,0.77,13.1],
+["DeepSeek V4.1 Flash 1214","düşünmesiz","D",25,0.72,8.7],
+["DeepSeek V4.1 Flash","max","D",32,0.6,11.1,1],
+["DeepSeek V4.1 Flash","high","D",29,0.46,8.6,1],
+["DeepSeek V4.1 Flash","düşünmesiz","D",19,0.43,5.5,1],
+["DeepSeek V4 Pro","max","D",23,1.77,18.2,1],
+["DeepSeek V4 Pro","high","D",21,0.85,13.4,1],
+["DeepSeek V4 Pro","düşünmesiz","D",13,0.98,14.8,1],
+["GLM-5.4","max","Z",37,9.25,13.3],
+["GLM-5.4","high","Z",36,3.3,10.3,1],
+["GLM-5.4","low","Z",27,8.42,8.3],
+["GLM-5.3-Flash","max","Z",26,1.26,36.4],
+["GLM-5.3","max","Z",32,5.01,29.6,1],
+["GLM-5.3","low","Z",23,1.57,15.4,1],
+["MiMo-V2.6-Pro","","I",27,0.32,30.6],
+["MiMo-V2.6-Flash","","I",27,0.13,61.3,1],
+["MiniMax-M4","max","N",43,1.8,40.4],
+["MiniMax-M4","xhigh","N",42,1.81,29.1,1],
+["MiniMax-M4","high","N",40,1.57,28,1],
+["MiniMax-M4","medium","N",41,1.43,25.7,1],
+["MiniMax-M4","low","N",38,1.19,29],
+["MiniMax-M3.1-Flash","","N",29,0.49,18.9,1]
 ];
-const legacy = new Set(["Gemini 3.8 Flash", "GPT-6.2 Astra", "GPT-6 Astra", "GPT-6.1 Sol", "Muse Ember", "Qwen3.8 Max", "Qwen3.8 27B", "GLM-5.3"]);
-// Eski ölçümleri RAW içinde tut, sıralama ve grafiğin ikisinden de gizle.
-// v5.1 ile ölçülen modeller; aynı modeller v5.1'de v5.0.2'ye göre 3-4 puan düşük çıkıyor.
-const v51 = new Set(["GPT-6.3 Astra", "Gemini Helium", "DeepSeek V4.1 Flash 1214", "Claude Opus 5.6", "Claude Sonnet 5.6"]);
+// Eski ölçümler RAW içinde durur. Aynı modelin v5.1.1 ölçümü varsa eski eforları yalnız arşivde görünür.
+const measured = new Set(RAW.filter((r) => !r[6]).map(([name]) => name));
 const hiddenModels = new Set(["Claude Fable 5.1", "DeepSeek V4.1 Flash", "GPT-6 Astra", "GPT-6.1 Sol", "Muse Ember", "Qwen3.8 Max", "GLM-5.3"]);
 const archive = document.getElementById('archive');
 archive.checked = new URLSearchParams(location.search).get('archive') === '1';
@@ -366,7 +375,7 @@ archive.onchange = () => {
     else url.searchParams.delete('archive');
     location.assign(url);
 };
-const M = RAW.filter(([name]) => archive.checked || !hiddenModels.has(name)).map(([name, eff, firm, iq, cost, time], i) => ({ i, name, eff, firm, iq, cost, time, fp: iq / cost }));
+const M = RAW.filter(([name, , , , , , old]) => archive.checked || !(hiddenModels.has(name) || (old && measured.has(name)))).map(([name, eff, firm, iq, cost, time, old], i) => ({ i, name, eff, firm, iq, cost, time, old: !!old, fp: iq / cost }));
 const FAMS = {}; // firma -> model aileleri
 for (const m of M) { (FAMS[m.firm] ||= []); if (!FAMS[m.firm].includes(m.name)) FAMS[m.firm].push(m.name); }
 // Astra sürümlerini model seçicilerinde yan yana tut.
@@ -374,7 +383,7 @@ FAMS.O = [...FAMS.O.filter(n => n.endsWith(" Astra")).sort((a,b) => b.localeComp
           ...FAMS.O.filter(n => !n.endsWith(" Astra"))];
 const ALL_FAMS = Object.values(FAMS).flat();
 
-const state = { min: 45, off: new Set(), sort: "fp", dir: -1 };
+const state = { min: 40, off: new Set(), sort: "fp", dir: -1 };
 try { JSON.parse(localStorage.getItem("fp-off") || "[]").forEach((n) => ALL_FAMS.includes(n) && state.off.add(n)); } catch (e) {}
 const save = () => { try { localStorage.setItem("fp-off", JSON.stringify([...state.off])); } catch (e) {} };
 
@@ -382,7 +391,7 @@ const $ = (id) => document.getElementById(id);
 const duration = (v) => v == null ? "—" : nf(v, 1) + " dk";
 const nf = (v, d = 0) => v.toLocaleString("tr-TR", { minimumFractionDigits: d, maximumFractionDigits: d });
 const fpFmt = (v) => (v >= 100 ? nf(v) : nf(v, 1));
-const usd = (v) => "$" + nf(v, 2);
+const usd = (v) => "$" + nf(v, v < 0.01 ? 3 : 2);
 const sw = (f) => `<span class="sw${f === "I" ? " hollow" : ""}" style="--c:var(--c${f})"></span>`;
 const fam = (n) => n.replace("Claude ", "").replace("DeepSeek ", "DS ");
 const short = (m) => fam(m.name) + (m.eff ? " " + m.eff : "");
@@ -407,7 +416,7 @@ function render() {
     }).join("");
     $("fams").innerHTML = Object.entries(FIRMS).map(([f, n]) => `<div class="famrow"><span>${n}</span><div class="opts">${FAMS[f].map((a) => `<button class="opt" data-fam="${a}" aria-pressed="${!state.off.has(a)}">${sw(f)}${fam(a)}</button>`).join("")}</div></div>`).join("");
     $("cnt").textContent = `${ALL_FAMS.length - state.off.size} / ${ALL_FAMS.length} açık`;
-    $("meta").textContent = `${ALL_FAMS.length} model · ${M.length} efor ayarı · ${Object.keys(FIRMS).length} firma · 12 Aralık 2026 (‡ 19-22 Aralık 2026)`;
+    $("meta").textContent = `${ALL_FAMS.length} model · ${M.length} efor ayarı · ${Object.keys(FIRMS).length} firma · v5.1.1, 29 Aralık 2026`;
 
     // Üç büyük sağlayıcının en iyi oranlı modelleri (her modelin en iyi efor ayarı)
     $("slip").innerHTML = ["O", "A", "G"].map((f) => {
@@ -423,7 +432,7 @@ function render() {
         </div>`;
     }).join("");
 
-    const frSet = new Set(frontier(ok).map((m) => m.i));
+    const frSet = new Set(frontier(ok.filter((m) => !m.old)).map((m) => m.i));
     const rankOf = new Map(ranked.map((m, k) => [m.i, k + 1])), key = state.sort;
     const val = (m) => (key === "rank" ? rankOf.get(m.i) : key === "name" ? m.name + m.eff : key === "firm" ? FIRMS[m.firm] : key === "per20" ? 20 / m.cost : m[key]);
     const rows = [...ok].sort((a, b) => {
@@ -434,7 +443,7 @@ function render() {
     });
     $("rows").innerHTML = rows.map((m) => `<tr data-i="${m.i}"${m === win ? ' class="w"' : ""}>
         <td class="k n">${rankOf.get(m.i)}</td>
-        <td class="m">${sw(m.firm)}<span>${m.name}${legacy.has(m.name) ? " †" : v51.has(m.name) ? " ‡" : ""}${m.eff ? ` <span class="ef">${m.eff}</span>` : ""}</span>${frSet.has(m.i) ? '<span class="pf" title="Daha ucuza daha zekisi yok">sınırda</span>' : ""}</td>
+        <td class="m">${sw(m.firm)}<span>${m.name}${m.old ? " †" : ""}${m.eff ? ` <span class="ef">${m.eff}</span>` : ""}</span>${frSet.has(m.i) ? '<span class="pf" title="Daha ucuza daha zekisi yok">sınırda</span>' : ""}</td>
         <td class="fp n">${fpFmt(m.fp)}</td><td class="n">${m.iq}</td>
         <td class="n">${usd(m.cost)}</td><td class="n">${20 / m.cost >= 10 ? nf(20 / m.cost) : nf(20 / m.cost, 1)}</td><td class="n">${m.time == null ? "—" : nf(m.time, 1)}</td><td class="fi">${FIRMS[m.firm]}</td></tr>`).join("")
         || `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:32px">Gösterilecek model yok</td></tr>`;
@@ -458,7 +467,7 @@ document.querySelector(".ctl").addEventListener("click", (e) => {
     else return;
     save(); render();
 });
-$("presets").innerHTML = [[0, "Hepsi"], [30, "Basit işler 30+"], [45, "Dengeli 45+"], [55, "Güçlü 55+"], [60, "Zirve 60+"]].map(([v, t]) => `<button class="opt" data-v="${v}">${t}</button>`).join("");
+$("presets").innerHTML = [[0, "Hepsi"], [30, "Basit işler 30+"], [40, "Dengeli 40+"], [55, "Güçlü 55+"], [60, "Zirve 60+"]].map(([v, t]) => `<button class="opt" data-v="${v}">${t}</button>`).join("");
 $("min").addEventListener("input", (e) => { state.min = +e.target.value; render(); });
 document.querySelector("thead").addEventListener("click", (e) => {
     const k = e.target.dataset.k; if (!k) return;
@@ -472,7 +481,7 @@ const EORD = { "düşünmesiz": -1, minimal: -0.5, low: 0, medium: 1, "": 2, hig
 const LINES = {}; // model -> kademeleri
 for (const m of M) (LINES[m.name] ||= []).push(m);
 for (const a of Object.values(LINES)) a.sort((x, y) => EORD[x.eff] - EORD[y.eff] || x.cost - y.cost);
-const DEF_PATHS = ["GPT-6.3 Astra", "GPT-6.2 Astra", "GPT-6.2 Sol", "Claude Fable 5.2", "Claude Opus 5.6", "Claude Sonnet 5.6", "Gemini 4 Neon", "Gemini 4 Carbon", "Kimi K3.1 Pro", "DeepSeek V4.1 Flash 1214"];
+const DEF_PATHS = ["GPT-6.3 Astra", "GPT-6.2 Sol", "Claude Fable 5.2", "Claude Opus 5.6", "Claude Sonnet 5.6", "Gemini 4 Neon", "Gemini 4 Carbon", "Kimi K3.2 Flash", "Kimi K3.1 Pro", "DeepSeek V4.1 Flash 1214"];
 const pOn = new Set(DEF_PATHS);
 try { const s = JSON.parse(localStorage.getItem("fp-paths") || "null"); if (Array.isArray(s)) { pOn.clear(); s.forEach((n) => LINES[n] && pOn.add(n)); if (s.length && !pOn.size) DEF_PATHS.forEach(n => pOn.add(n)); } } catch (e) {}
 const pSave = () => { try { localStorage.setItem("fp-paths", JSON.stringify([...pOn])); } catch (e) {} };
@@ -490,9 +499,9 @@ function sizeGraph(){
 const pv = { sx: () => 0, sy: () => 0, pts: [], sel: null };
 const effTxt = (m) => (m.eff ? m.eff : "tek ayar");
 
-// Aynı paraya (en fazla %5 pahalı) daha zeki ayar, grafikteki çizgiler içinde
+// Aynı paraya (en fazla %5 pahalı) daha zeki ayar, grafikteki çizgiler içinde; eski sürüm ölçümleri önerilmez
 function altFor(p) {
-    return pv.pts.filter((o) => o !== p && o.cost <= p.cost * 1.05 && o.iq > p.iq).sort((a, b) => b.iq - a.iq || a.cost - b.cost)[0] || null;
+    return pv.pts.filter((o) => o !== p && !o.old && o.cost <= p.cost * 1.05 && o.iq > p.iq).sort((a, b) => b.iq - a.iq || a.cost - b.cost)[0] || null;
 }
 
 function drawPaths() {
@@ -532,7 +541,7 @@ function drawPaths() {
             s += `<circle cx="${sx(p.cost)}" cy="${sy(p.iq)}" r="${big ? 7 : hollow ? 5 : 4}" fill="${hollow ? "var(--card)" : `var(--c${f})`}" stroke="var(--c${f})" stroke-width="2" opacity="${op}"/>`;
         }
         const last = a.reduce((x, y) => (y.cost > x.cost ? y : x));
-        if ((PW >= 550 && pOn.size <= 14) || sel?.name === n) labels.push({ x: sx(last.cost) + 10, y: sy(last.iq) + 4, t: fam(n), op });
+        if ((PW >= 550 && pOn.size <= 14) || sel?.name === n) labels.push({ x: sx(last.cost) + 10, y: sy(last.iq) + 4, t: fam(n) + (last.old ? " †" : ""), op });
     }
     // Ad etiketleri üst üste binmesin
     labels.sort((a, b) => a.y - b.y);
@@ -551,7 +560,7 @@ function tip(p) {
     const el = $("ptip");
     el.hidden = !p;
     if (!p) return;
-    el.innerHTML = `<b>${p.name}</b> ${effTxt(p)}<div class="mono">${p.iq} puan · ${usd(p.cost)}</div>`;
+    el.innerHTML = `<b>${p.name}</b> ${effTxt(p)}${p.old ? " †" : ""}<div class="mono">${p.iq} puan · ${usd(p.cost)}</div>`;
     const g = $("paths").getBoundingClientRect(), b = el.parentElement.getBoundingClientRect(), k = g.width / PW;
     const x = g.left - b.left + pv.sx(p.cost) * k, y = g.top - b.top + pv.sy(p.iq) * k;
     const w = el.offsetWidth, h = el.offsetHeight;

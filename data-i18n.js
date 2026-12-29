@@ -94,6 +94,7 @@ Object.assign(TRANSLATIONS.en, {
     "Python kod yorumlayıcı aracına erişimle Humanity's Last Exam.": "Humanity's Last Exam with Python code interpreter tool access; tests tool-augmented reasoning.",
     "GDPval (ekonomik değerli gerçek-dünya görevleri) AA Elo sürümü. Kaynak: artificialanalysis.ai bağımsız ölçümü (tek tip kaynak).": "GDPval (economically valuable real-world tasks) AA Elo edition. Source: artificialanalysis.ai independent measurement (single consistent source).",
     "Artificial Analysis; haftalar suren bilgi isi projelerinde uzun ufuklu basarim. Cozumleme niteligi Elo, sunum Elo ve olcut gecme oranini birlestiren bilesik puan.": "Artificial Analysis; long-horizon performance on multi-week knowledge-work projects. Composite of analytical-quality Elo, presentation Elo and rubric pass rate.",
+    "GDP.pdf'in Aralık 2026 sürümü: uzun mesleki PDF'ler üzerinde araçlı ajan görevleri. v1.0 ile doğrudan karşılaştırılamaz.": "December 2026 edition of GDP.pdf: agentic tasks with tools over long professional PDFs. Not directly comparable with v1.0.",
     "GDPval görevlerinin PDF/görsel sürümü; araçsız belge anlama.": "PDF/vision version of GDPval tasks; document understanding without tools.",
     "SİBER GÜVENLİK": "CYBERSECURITY",
     "Gerçek CTF yarışmalarından Bayrak-Yakala siber güvenlik meydan okumaları.": "Capture-The-Flag cybersecurity challenges sourced from real CTF competitions testing offensive security skills.",
